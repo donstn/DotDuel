@@ -168,8 +168,11 @@ func _sign_in_android() -> void:
 	Native.plugin.googleSignIn(GOOGLE_WEB_CLIENT_ID)
 	var r: Array = await Native.google_result
 	if not r[0]:
-		if r[1] != "cancelled":
-			auth_error = "Sign-in failed (%s)." % r[1]
+		if str(r[1]).begins_with("NoCredentialException"):
+			push_warning("sign-in failed: " + str(r[1]))
+			auth_error = Lang.a("signIn.errNoAccount")
+		elif r[1] != "cancelled":
+			auth_error = _fail(str(r[1]))
 		auth_changed.emit()
 		return
 	var res := await _raw(HTTPClient.METHOD_POST, "/auth/v1/token?grant_type=id_token", {"provider": "google", "id_token": r[1]}, false)
@@ -177,7 +180,7 @@ func _sign_in_android() -> void:
 		_adopt(res.data)
 		Realtime.set_token(session.access_token)
 	else:
-		auth_error = "Sign-in failed (%s)." % str(res.data.get("msg", res.data.get("error_description", res.code)) if res.data is Dictionary else res.code)
+		auth_error = _fail(str(res.data.get("msg", res.data.get("error_description", res.code)) if res.data is Dictionary else res.code), res.code == 0)
 	auth_changed.emit()
 
 

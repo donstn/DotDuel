@@ -19,6 +19,7 @@ Look="*res://scripts/look.gd"
 Store="*res://scripts/store.gd"
 Sfx="*res://scripts/sfx.gd"
 Realtime="*res://scripts/net/realtime.gd"
+Native="*res://scripts/net/native.gd"
 Supa="*res://scripts/net/supa.gd"
 Online="*res://scripts/net/online.gd"
 Track="*res://scripts/net/track.gd"
@@ -34,7 +35,7 @@ window/size/window_width_override=450
 window/size/window_height_override=800
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/handheld/orientation=1
+window/handheld/orientation=6
 
 [rendering]
 
@@ -42,3 +43,7 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.047, 0.114, 0.078, 1)
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/dotduel_native/plugin.cfg")

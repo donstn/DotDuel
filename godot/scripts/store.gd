@@ -168,6 +168,7 @@ func _default_settings() -> Dictionary:
 		"playerName": DEFAULT_P1, "opponentName": DEFAULT_P2, "hotseatColorSwap": false,
 		"tutorialSeen": false, "pendingTipSeen": false, "gamesPlayed": 0, "claimsMade": 0,
 		"lastPlayedAt": 0, "sfxEnabled": true, "musicEnabled": true,
+		"remindersOn": true, "reminderTime": "14:55",
 		"aiLossRun": {"key": "", "n": 0},
 	}
 

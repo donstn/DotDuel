@@ -1,0 +1,35 @@
+// DotDuel's own Godot Android plugin (v2): Google sign-in through the phone's
+// account picker (Credential Manager) and the streak reminder (WorkManager).
+// Build: gradlew assembleRelease (copies the .aar into addons/dotduel_native/bin).
+plugins {
+    id 'com.android.library' version '8.6.1'
+}
+
+android {
+    namespace 'com.dotduel.plugin'
+    compileSdk 36
+    defaultConfig {
+        minSdk 24
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Keep in step with addons/dotduel_native/export_plugin.gd (the app pulls these in).
+dependencies {
+    compileOnly 'org.godotengine:godot:4.7.1.stable'
+    implementation 'androidx.credentials:credentials:1.5.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+    implementation 'androidx.work:work-runtime:2.10.5'
+    implementation 'androidx.core:core:1.13.1'
+}
+
+tasks.register('copyAar', Copy) {
+    from layout.buildDirectory.dir('outputs/aar')
+    include 'dotduel-native-release.aar'
+    into '../addons/dotduel_native/bin'
+}
+afterEvaluate { tasks.named('assembleRelease') { finalizedBy 'copyAar' } }

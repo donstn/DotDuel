@@ -39,6 +39,8 @@ func _ready() -> void:
 	Social.changed.connect(_refresh_invite_card)
 	Online.profile_changed.connect(_on_account_change)
 	Online.profile_changed.connect(_on_streak_check)
+	Online.profile_changed.connect(func(): Native.sync_reminder())
+	Supa.auth_changed.connect(func(): if Supa.is_ready and not Supa.signed_in(): Native.sync_reminder())
 	Supa.auth_changed.connect(_on_account_change)
 	Online.kicked.connect(_on_kicked)
 
@@ -1019,6 +1021,9 @@ func show_settings() -> void:
 	body.add_child(UI.toggle(Lang.a("settings.soundEffects"), bool(Store.settings.sfxEnabled), func(on: bool): Sfx.set_sfx(on)))
 	body.add_child(UI.toggle(Lang.a("settings.backgroundMusic"), bool(Store.settings.musicEnabled), func(on: bool): Sfx.set_music(on)))
 
+	if Native.android():
+		_reminder_settings(body)
+
 	body.add_child(UI.section(Lang.a("social.communityH")))
 	body.add_child(UI.hint(Lang.a("social.communityHint")))
 	for sl in UI.SOCIAL:
@@ -1483,6 +1488,39 @@ func _set_streak_popup_day(day: String) -> void:
 	JavaScriptBridge.eval("try{localStorage.setItem(%s,%s)}catch(e){}" % [JSON.stringify(STREAK_POPUP_KEY), JSON.stringify(day)], true)
 
 
+## Android: streak reminder on/off and its time (15-minute steps).
+func _reminder_settings(body: Control) -> void:
+	body.add_child(UI.section(Lang.a("streak.remindersH")))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	var time := UI.label(str(Store.settings.reminderTime), 28, UI.TEXT, true, 0)
+	time.custom_minimum_size = Vector2(110, 0)
+	time.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var step := func(d: int):
+		var hm := str(Store.settings.reminderTime).split(":")
+		var m := posmod(int(hm[0]) * 60 + (int(hm[1]) if hm.size() > 1 else 0) + d, 1440)
+		var v := "%02d:%02d" % [m / 60, m % 60]
+		Store.set_setting("reminderTime", v)
+		time.text = v
+		Native.sync_reminder()
+	var label := UI.label(Lang.a("streak.reminderTime"), 25, UI.TEXT, false, 0)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var minus := UI.small_button("−")
+	minus.pressed.connect(step.bind(-15))
+	var plus := UI.small_button("+")
+	plus.pressed.connect(step.bind(15))
+	for c in [label, minus, time, plus]:
+		row.add_child(c)
+	row.visible = bool(Store.settings.remindersOn)
+	body.add_child(UI.toggle(Lang.a("streak.reminderToggle"), bool(Store.settings.remindersOn), func(on: bool):
+		Store.set_setting("remindersOn", on)
+		row.visible = on
+		Native.sync_reminder(on)))
+	body.add_child(row)
+	body.add_child(UI.hint(Lang.a("streak.reminderHint")))
+
+
 func _show_streak(n: int) -> void:
 	var body := open_overlay(Lang.a("streak.popupTitle", [n]))
 	var flame := UI.label("🔥", 96, UI.TEXT, false, 0)
@@ -1493,8 +1531,14 @@ func _show_streak(n: int) -> void:
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.custom_minimum_size = Vector2(480, 0)
 	body.add_child(l)
+	if Native.android() and bool(Store.settings.remindersOn) and n >= Native.REMINDER_MIN_STREAK:
+		var rl := UI.hint(Lang.a("streak.popupReminder", [Store.settings.reminderTime]))
+		rl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(rl)
 	var ok := UI.plain_button(Lang.a("streak.popupOk"))
 	ok.pressed.connect(close_overlay)
+	# Reaching the streak is when Android may ask to allow notifications.
+	ok.pressed.connect(func(): Native.sync_reminder(true))
 	body.add_child(ok)
 	Track.event("streak_popup_shown", {"days": n})
 

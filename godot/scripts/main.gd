@@ -1201,7 +1201,10 @@ func _on_popstate(_args: Array) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		if _at_root():
-			get_tree().quit()
+			if Native.plugin:
+				Native.plugin.moveToBack()
+			else:
+				get_tree().quit()
 		else:
 			go_back()
 

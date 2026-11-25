@@ -149,6 +149,15 @@ public class DotDuelNative extends GodotPlugin {
         WorkManager.getInstance(activity.getApplicationContext()).cancelUniqueWork(WORK_NAME);
     }
 
+    /** Back on the home menu: leave the app running in the background, like
+     *  other apps do, so coming back doesn't restart the engine. */
+    @UsedByGodot
+    public void moveToBack() {
+        Activity activity = getActivity();
+        if (activity == null) return;
+        activity.runOnUiThread(() -> activity.moveTaskToBack(true));
+    }
+
     /** Android's text-size setting: 1.0 normal, up to 2.0 at the largest. */
     @UsedByGodot
     public float fontScale() {

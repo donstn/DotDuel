@@ -7,6 +7,7 @@ signal pairing_changed(pairing: Dictionary)
 signal game_changed(row: Dictionary)
 signal match_record(rec: Dictionary)
 signal kicked  # another device took the game-session lock
+signal search_failed(network: bool)  # the connection dropped while in the queue
 
 const TIME_CONTROLS := [["1min", "BULLET", "1 minute each"], ["3min", "BLITZ", "3 minutes each"], ["5min", "RAPID", "5 minutes each"]]
 const STALE_MS := 45000.0
@@ -189,6 +190,7 @@ func find_match(tc: String) -> bool:
 	var res := await Supa.upsert("matchmaking_queue", {"uid": me(), "rating": rating(), "time_control": tc, "shape": "triangle", "initial_range": 50}, "uid")
 	if not res.ok:
 		searching = false
+		await release_session()
 		return false
 	_pump(gen)
 	_bot_fallback(gen)
@@ -196,19 +198,53 @@ func find_match(tc: String) -> bool:
 
 
 func _pump(gen: int) -> void:
+	var lost := 0
 	for i in 8:
 		if gen != _search_gen or not searching:
 			return
 		var res := await Supa.invoke("matchmake")
 		if res.ok and res.data is Dictionary and (res.data.get("matched", false) or res.data.get("reason", "") == "not_in_queue"):
 			return
+		lost = lost + 1 if int(res.code) == 0 else 0
+		if lost >= 2:
+			_end_search(gen, true)
+			return
 		await get_tree().create_timer(2.0).timeout
 
 
+## After BOT_FALLBACK_S the server pairs the player with a bot. If that request
+## can't get through, or no pairing shows up (Realtime down too), the search
+## ends with a message instead of spinning forever.
 func _bot_fallback(gen: int) -> void:
 	await get_tree().create_timer(BOT_FALLBACK_S).timeout
-	if gen == _search_gen and searching and pairing.is_empty():
-		await Supa.invoke("request-bot-match")
+	var network := false
+	for attempt in 3:
+		if gen != _search_gen or not searching or not pairing.is_empty():
+			return
+		var res := await Supa.invoke("request-bot-match")
+		network = int(res.code) == 0
+		if res.ok:
+			break
+		await get_tree().create_timer(2.0).timeout
+	for i in 5:
+		if gen != _search_gen or not searching or not pairing.is_empty():
+			return
+		await get_tree().create_timer(2.5).timeout
+		if gen == _search_gen and searching and pairing.is_empty():
+			var row := await Supa.select_one("pairings", "uid=eq.%s&select=*" % me())
+			if not row.is_empty():
+				await _set_pairing(row)
+	_end_search(gen, network)
+
+
+func _end_search(gen: int, network: bool) -> void:
+	if gen != _search_gen or not searching or not pairing.is_empty():
+		return
+	searching = false
+	_search_gen += 1
+	search_failed.emit(network)
+	await Supa.delete("matchmaking_queue", "uid=eq.%s" % me())
+	await release_session()
 
 
 func cancel_search() -> void:

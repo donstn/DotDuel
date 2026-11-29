@@ -7,10 +7,20 @@ const COUNTDOWN := 5
 
 var main  # main.gd
 var tc := "3min"
+var _notice := ""  # shown once on the next lobby, e.g. why the search stopped
 
 
 func _init(m) -> void:
 	main = m
+	Online.search_failed.connect(_on_search_failed)
+
+
+func _on_search_failed(network: bool) -> void:
+	if main.where != "searching":
+		return
+	_notice = Lang.a("signIn.errNetwork") if network else Lang.t("queue_failed")
+	main.where = "online"
+	_lobby()
 
 
 func show() -> void:
@@ -40,6 +50,7 @@ func show() -> void:
 
 
 func _unreachable() -> void:
+	_notice = ""
 	var tips := "%s
 
 %s
@@ -209,7 +220,8 @@ func _lobby() -> void:
 		tiles[k].pressed.connect(pick.bind(k))
 	pick.call(tc)
 
-	var status := UI.label("", 26, UI.GOLD, false, 4)
+	var status := UI.label(_notice, 26, UI.GOLD, false, 4)
+	_notice = ""
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(status)
 	var gap := Control.new()
@@ -240,7 +252,11 @@ func quick() -> void:
 		return
 	var locked := await Online.lock_state() == "other"
 	Track.event("quick_ranked_clicked", {"session_locked": "true" if locked else "false"})
-	if locked or not await Online.find_match("3min"):
+	if locked:
+		show()
+		return
+	if not await Online.find_match("3min"):
+		_notice = Lang.t("queue_failed")
 		show()
 		return
 	_searching()

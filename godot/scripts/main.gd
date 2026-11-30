@@ -941,6 +941,8 @@ func open_overlay(title: String, scroll := false, full := false, modal := false,
 				panel.size = panel.get_combined_minimum_size()
 				panel.position = (size - panel.size) / 2.0
 		panel.resized.connect(center)
+		# Wrapped text measures tall before it knows its width; shrink back once it does.
+		body.minimum_size_changed.connect(func(): center.call_deferred())
 		center.call_deferred()
 	place.call_deferred()
 	card.pivot_offset = size / 2.0
@@ -1583,6 +1585,7 @@ func _show_streak(n: int) -> void:
 	if Native.android() and bool(Store.settings.remindersOn) and n >= Native.REMINDER_MIN_STREAK:
 		var rl := UI.hint(Lang.a("streak.popupReminder", [Store.settings.reminderTime]))
 		rl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		rl.custom_minimum_size = Vector2(480, 0)
 		body.add_child(rl)
 	var ok := UI.plain_button(Lang.a("streak.popupOk"))
 	ok.pressed.connect(close_overlay)

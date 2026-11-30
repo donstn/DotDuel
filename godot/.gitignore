@@ -2,3 +2,9 @@
 /export/
 *.translation
 build/
+
+# Android: build template (installed by the export), plugin build output
+/android/
+android-plugin/build/
+android-plugin/.gradle/
+android-plugin/local.properties

@@ -311,6 +311,11 @@ export const cs: Messages = {
     done: 'Hotovo',
     months: ['led', 'úno', 'bře', 'dub', 'kvě', 'čvn', 'čvc', 'srp', 'zář', 'říj', 'lis', 'pro'],
     entries: {
+      'Beta 0.6.1.0': {
+        changes: [
+          "Nové jazyky: maďarština (Magyar) a chorvatština (Hrvatski).",
+        ],
+      },
       'Beta 0.5.1.0': {
         changes: [
           "Vánoční motiv má teď vlastní zvuky: cinkání baněk, rolničky saní, Jingle Bells při výhře a praskající táborák.",

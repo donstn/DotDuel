@@ -87,7 +87,7 @@ export const hr: Messages = {
     rankingsSub: 'Zagonetka, lokalno i rejting.',
 
     bots: 'Botovi',
-    botsSub: 'Pet razina, od blage do nemilosrdne.',
+    botsSub: 'Pet razina, od bezazlenih do nemilosrdnih.',
 
     hotseat: 'Lokalna igra',
     hotseatSub: '1 uređaj · 2 igrača.',
@@ -123,7 +123,7 @@ export const hr: Messages = {
     dots: (n: number) => `${n} ${tocaka(n)}`,
     level: (d: number) => `Razina ${d}`,
     unlockHint: (what: string, level: string, shape: string) =>
-      `Da otključaš „${what}”, pobijedi razinu „${level}” na ploči „${shape}”.`,
+      `Da otključaš „${what}“, pobijedi razinu „${level}“ na ploči „${shape}“.`,
     quickRanked: 'Brza rangirana igra',
     quickRankedSub: '3 min · Trokut.',
 
@@ -153,7 +153,7 @@ export const hr: Messages = {
   },
 
   game: {
-    ptsLeft: 'BODOVA OSTALO',
+    ptsLeft: 'BOD. DO KRAJA',
     boardAriaLabel: (shape: string) => `Ploča za igru: ${shape}`,
     liveDraw: (s1: number, s2: number) => `Kraj igre. Neriješeno, ${s1} : ${s2}.`,
     liveWin: (winner: number, s1: number, s2: number) =>
@@ -202,7 +202,7 @@ export const hr: Messages = {
     aria: 'Kako igrati DotDuel',
     close: 'Zatvori pravila',
     title: 'Pravila',
-    tagline: 'Igrajte naizmjence. Završavajte linije. Skupite najviše bodova.',
+    tagline: 'Igraj naizmjence. Završavaj linije. Skupi najviše bodova.',
     goalH: 'Cilj',
     goalP: 'Osvoji više bodova od protivnika.',
     turnH: 'Svaki potez',
@@ -216,7 +216,7 @@ export const hr: Messages = {
     score3: 'Linija od 3 točke → 3 boda',
     score5: 'Linija od 5 točaka → 5 bodova',
     score8: 'Linija od 8 točaka → 8 bodova',
-    scoreCorner: 'Jedna kutna točka računa se kao „linija” od 1 boda',
+    scoreCorner: 'Jedna kutna točka računa se kao „linija“ od 1 boda',
     catchH: 'Kvaka — jedan potez, jedan rezultat',
     catchP:
       'Ako tvoja točka završi više linija odjednom, boduje se samo najduža. Ostale završene linije postaju slobodne — bilo tko ih može uzeti u nekom kasnijem potezu.',
@@ -228,7 +228,7 @@ export const hr: Messages = {
       'Kad su sve točke obojene i sve završene linije uzete. Pobjeđuje najveći rezultat; jednak rezultat je neriješeno.',
     tipsH: 'Savjeti',
     tip1: 'Izbjegavaj poteze koji završavaju dvije linije — ostatak poklanjaš.',
-    tip2: 'Uvijek uzmi slobodni kut ili veliku liniju.',
+    tip2: 'Uvijek iskoristi kut ili veliku liniju koju možeš završiti.',
     tip3: 'Blokada za 0 bodova može biti pametnija od malog rezultata.',
     tip4: 'Pred kraj: prije postavljanja potraži slobodne linije.',
     modesH: 'Načini igre',
@@ -259,7 +259,7 @@ export const hr: Messages = {
     tagline: 'Spremljeno lokalno na ovom uređaju.',
     yourName: 'Tvoje ime',
     yourNameHintSignedIn: (name: string) => `Račun: ${name}. Preimenuj se u Profilu.`,
-    yourNameHint: 'Koristi se protiv botova I kao Igrač 1 u lokalnoj igri.',
+    yourNameHint: 'Koristi se protiv botova i kao Igrač 1 u lokalnoj igri.',
     hotseatOpponent: 'Protivnik u lokalnoj igri',
     player2Name: 'Ime igrača 2',
     swapColours: 'Zamijeni boje (Igrač 1 ↔ Igrač 2)',
@@ -298,10 +298,10 @@ export const hr: Messages = {
       'forest-pearl': 'Original. Smaragd na vinjeti od žada.',
       christmas: 'Crvene i zlatne kuglice na boru.',
       'royal-court': 'Ljubičasti baršun protiv starog zlata.',
-      'tempo-rivals': 'Vinsko crvena protiv nebesko plave. Klasika.',
+      'tempo-rivals': 'Vinskocrvena protiv nebeskoplave. Klasika.',
       'sunset-catan': 'Pustinje boje terakote, figure od pergamene.',
       'coral-reef': 'Duboka tirkizna voda, koraljni suigrači.',
-      'twilight-cosmos': 'Indigo praznina protiv električne cijan.',
+      'twilight-cosmos': 'Indigo praznina protiv električnog cijana.',
       'monochrome-pro': 'Crno-bijele figure na drvu. Najveći kontrast.',
       'vintage-press': 'Bordo i tamnoplava tinta na pergameni. Čitljivo na suncu.',
     },
@@ -345,13 +345,13 @@ export const hr: Messages = {
       'dok je igra za više igrača u tijeku, u našoj bazi podataka u stvarnom vremenu spremamo ploču, sat i tko je na potezu. To se briše ubrzo nakon kraja igre.',
     collectFriendsLead: 'Prijatelji i pozivi:',
     collectFriends:
-      'tvoj popis prijatelja, zahtjeve na čekanju, status na mreži i pozive na igru. Ako je tvoj račun nastao putem poveznice za poziv ili QR koda drugog igrača, bilježimo koji te je igrač pozvao (njegov nasumični kod za poziv — kako bi se buduće nagrade za preporuke mogle dodijeliti).',
+      'tvoj popis prijatelja, zahtjevi na čekanju, status na mreži i pozivi na igru. Ako je tvoj račun nastao putem poveznice za poziv ili QR koda drugog igrača, bilježimo koji te je igrač pozvao (njegov nasumični kod za poziv — kako bi se buduće nagrade za preporuke mogle dodijeliti).',
     collectDailyLead: 'Rezultati dnevne zagonetke:',
     collectDaily:
       'za svaku završenu dnevnu zagonetku — tvoje prikazno ime, najbolji rezultat, broj pokušaja i vrijeme završetka. Javno se prikazuju u kalendaru dnevnih rezultata.',
     collectStreakLead: 'Podsjetnici za niz (Android aplikacija):',
     collectStreak:
-      'tvoj niz dana (trenutačni, najduži, zadnji dan igranja). Ako su podsjetnici uključeni, aplikacija dobiva i nasumični ključ podsjetnika; u vrijeme podsjetnika tvoj telefon šalje samo taj ključ kako bi provjerio je li taj dan već bilo igre, da ne dobiješ podsjetnik bez razloga. Vrijeme podsjetnika ostaje na tvom telefonu. Briše se zajedno s tvojim računom.',
+      'tvoj niz dana (trenutačni, najduži, zadnji dan igranja). Ako su podsjetnici uključeni, aplikacija dobiva i nasumični ključ podsjetnika; u vrijeme podsjetnika tvoj telefon šalje samo taj ključ kako bi provjerio je li toga dana već bilo igre, da ne dobiješ podsjetnik bez razloga. Vrijeme podsjetnika ostaje na tvom telefonu. Briše se zajedno s tvojim računom.',
     collectDeviceLead: 'Podaci samo na uređaju:',
     collectDevice:
       'tvoj napredak u igri za jednog igrača, statistika igara protiv botova i lokalnih igara, odabrana tema i oznaka viđenog vodiča. Spremaju se u localStorage tvog preglednika i nikad nam se ne šalju.',
@@ -367,7 +367,7 @@ export const hr: Messages = {
       'ljestvica i rangirana igra — kako bismo svim igračima osigurali pošteno natjecateljsko okruženje.',
     whyConsentLead: 'Privola (čl. 6. st. 1. t. (a)):',
     whyConsentAds:
-      'Google Analytics I Google AdSense — oba se učitavaju tek nakon što klikneš Prihvati na obavijesti o privoli. Ako odbiješ ili ne odlučiš, ne pokreće se nijedan.',
+      'Google Analytics i Google AdSense — oba se učitavaju tek nakon što klikneš Prihvati na obavijesti o privoli. Ako odbiješ ili ne odlučiš, ne pokreće se nijedan.',
     whyConsentNoAds:
       'Google Analytics — učitava se tek nakon što klikneš Prihvati na obavijesti o privoli. Ako odbiješ ili ne odlučiš, nikad se ne pokreće.',
     sharedH: 'S kim se dijeli',
@@ -391,12 +391,12 @@ export const hr: Messages = {
     rightsH: 'Tvoja prava',
     rightsP: 'Prema Općoj uredbi o zaštiti podataka (GDPR) imaš pravo:',
     rightAccessLead: 'Pristupa',
-    rightAccess: 'osobnim podacima koje o tebi čuvamo — upotrijebi „Preuzmi moje podatke” u Profilu.',
+    rightAccess: 'osobnim podacima koje o tebi čuvamo — upotrijebi „Preuzmi moje podatke“ u Profilu.',
     rightRectifyLead: 'Ispravka',
-    rightRectify: 'netočnih podataka — upotrijebi gumb „Preimenuj” u Profilu.',
+    rightRectify: 'netočnih podataka — upotrijebi gumb „Preimenuj“ u Profilu.',
     rightEraseLead: 'Brisanja',
     rightErase:
-      'svog računa („pravo na zaborav”) — upotrijebi „Izbriši moj račun” u Profilu. Učinak je trenutačan.',
+      'svog računa („pravo na zaborav“) — upotrijebi „Izbriši moj račun“ u Profilu. Učinak je trenutačan.',
     rightPortLead: 'Prenosivosti',
     rightPort: 'svojih podataka — gornje preuzimanje je strojno čitljiva JSON datoteka koju možeš prenijeti drugamo.',
     rightObjectLead: 'Prigovora',
@@ -406,7 +406,7 @@ export const hr: Messages = {
       'nacionalnom tijelu za zaštitu podataka ako smatraš da smo nepravilno postupali s tvojim podacima.',
     rankingsNoteLead: 'Važna napomena o ljestvicama.',
     rankingsNote:
-      'Ako izbrišeš svoj račun (ili bude uklonjen iz bilo kojeg razloga), tvoje prikazno ime i identifikator računa uklanjaju se iz svih javnih zapisa. Međutim, promjene rejtinga koje su tvoji mečevi izazvali kod drugih igrača NE poništavaju se — prošli mečevi su nepromjenjivi. Tvoji protivnici zadržavaju svoje dobitke i gubitke rejtinga; u njihovoj povijesti mečeva umjesto tvog imena piše „Izbrisani igrač”.',
+      'Ako izbrišeš svoj račun (ili bude uklonjen iz bilo kojeg razloga), tvoje prikazno ime i identifikator računa uklanjaju se iz svih javnih zapisa. Međutim, promjene rejtinga koje su tvoji mečevi izazvali kod drugih igrača NE poništavaju se — prošli mečevi su nepromjenjivi. Tvoji protivnici zadržavaju svoje dobitke i gubitke rejtinga; u njihovoj povijesti mečeva umjesto tvog imena piše „Izbrisani igrač“.',
     cookiesH: 'Kolačići i analitika',
     cookiesP:
       'Ne postavljamo kolačiće za praćenje. Naša prijava (Supabase Auth) koristi vlastitu pohranu sesije kako bi te zadržala prijavljenim. Google Analytics koristi kolačiće, ali samo ako pristaneš u nastavku.',
@@ -470,14 +470,14 @@ export const hr: Messages = {
     longest: 'Najduži',
     dayN: (n: number) => `${n} ${dana(n)}`,
     streakHint: 'Niz raste svaki dan kad završiš online igru ili dnevnu zagonetku (dani po UTC-u). Propusti dan i niz kreće ispočetka.',
-    offlineHistoryH: (name: string) => `Offline povijest — „${name}”`,
+    offlineHistoryH: (name: string) => `Offline povijest — „${name}“`,
     offlineEmpty:
       'Na ovom uređaju još nema igara. Započni igru protiv bota ili lokalnu igru i ovdje će se pojaviti.',
     totalGames: 'Ukupno igara',
     vsBotsWDL: 'Protiv botova · P/N/I',
     hotseatWDL: 'Lokalno · P/N/I',
     pointsScored: 'Osvojeni bodovi',
-    pointsGiven: 'Predani bodovi',
+    pointsGiven: 'Prepušteni bodovi',
     avg: (v: string) => `prosj. ${v}`,
     offlineHint: 'Spremljeno na ovom uređaju pod imenom iz Postavki. Sinkronizacija u oblaku stiže uskoro.',
     dataH: 'Tvoji podaci',
@@ -490,7 +490,7 @@ export const hr: Messages = {
     done: 'Gotovo',
     deleteFailed: 'Brisanje nije uspjelo. Pokušaj ponovno.',
     exportFailed: 'Tvoje podatke nije bilo moguće pripremiti. Pokušaj ponovno.',
-    deleteConfirmTitle: 'Izbrisati tvoj račun?',
+    deleteConfirmTitle: 'Izbrisati svoj račun?',
     deleteConfirmBody:
       'Ovo trajno uklanja tvoj račun, prijavu i unos na ljestvici te briše tvoje ime iz prošlih mečeva. Protivnici zadržavaju svoju povijest rejtinga. Ako si u igri uživo, izgubit ćeš je predajom. Ovo se ne može poništiti.',
     cancel: 'Odustani',
@@ -651,7 +651,7 @@ export const hr: Messages = {
     draw: 'Igra je završila neriješeno',
     youLost: 'Poraz',
     onPoints: 'na bodove',
-    onTime: 'na vrijeme',
+    onTime: 'istekom vremena',
     oppResigned: 'protivnik se predao',
     oppDisconnected: 'protivnik je prekinuo vezu',
     youResigned: 'predaja',
@@ -669,7 +669,7 @@ export const hr: Messages = {
     bestDay: (n: number) => `(najbolje: ${n} ${dana(n)})`,
     attemptsLeft: (n: number) =>
       `Danas ${plural(n, 'preostaje', 'preostaju', 'preostaje')} ${n} ${pokusaja(n)}. Na ljestvici se računa najbolji.`,
-    allAttemptsUsed: 'Iskorištena sva 3 pokušaja. Vrati se sutra nakon ponoći (UTC).',
+    allAttemptsUsed: 'Iskorištena sva 3 pokušaja. Vrati se nakon ponoći (UTC).',
     savingResult: 'Spremanje rezultata…',
     menu: 'Izbornik',
     lobby: 'Predvorje',
@@ -685,19 +685,19 @@ export const hr: Messages = {
       'Svladani su svi oblici na svim razinama. Najveći izazov koji je ostao su pravi ljudi.',
     comingSoonTitle: 'Uskoro',
     multiplayerComingSoon: 'Više igrača · uskoro',
-    impossibleHeadline: (shape: string) => `Najjači AI na ploči „${shape}” je pao.`,
+    impossibleHeadline: (shape: string) => `Najjači AI na ploči „${shape}“ je pao.`,
     impossibleBody: (nextShape: string, beginner: string) =>
-      `„${nextShape}” je tvoja sljedeća planina. Kreni od razine „${beginner}” i penji se ponovno.`,
+      `„${nextShape}“ je tvoja sljedeća planina. Kreni od razine „${beginner}“ i penji se ponovno.`,
     tryShape: (shape: string) => `Probaj: ${shape}`,
-    shapeUnlockedHeadline: (shape: string) => `„${shape}” je otključan!`,
+    shapeUnlockedHeadline: (shape: string) => `„${shape}“ je otključan!`,
     shapeUnlockedBody: (shape: string) =>
-      `Nova ploča, nova strategija. Ili ostani na ploči „${shape}” i podigni težinu.`,
-    pushTo: (level: string, shape: string) => `Ili idi na razinu „${level}” na ploči „${shape}”`,
-    levelUnlockedHeadline: (level: string) => `Razina „${level}” otključana.`,
+      `Nova ploča, nova strategija. Ili ostani na ploči „${shape}“ i podigni težinu.`,
+    pushTo: (level: string, shape: string) => `Ili idi na razinu „${level}“ na ploči „${shape}“`,
+    levelUnlockedHeadline: (level: string) => `Razina „${level}“ otključana.`,
     levelUnlockedBody: 'AI je upravo postao pametniji. Možeš li ga pobijediti?',
     tryLevel: (level: string) => `Probaj: ${level}`,
-    lossRunHeadline: 'Težak bot, a?',
-    lossRunTip: 'Savjet: prije nego što obojiš točku, provjeri da ne ostavljaš liniju kojoj fali jedna točka. Bot takve završava.',
+    lossRunHeadline: 'Tvrd orah, ha?',
+    lossRunTip: 'Savjet: prije nego što obojiš točku, provjeri da ne ostavljaš liniju kojoj nedostaje jedna točka. Bot takve završava.',
     stepDown: (level: string) => `Igraj: ${level}`,
     niceOne: 'Bravo.',
     niceOneBody: 'Ovo je već svladano. Želiš teži izazov?',
@@ -767,7 +767,7 @@ export const hr: Messages = {
 
   share: {
     title: 'DotDuel — brza strategija s točkama za dvoje',
-    textInvite: 'Odigraj sa mnom brzu partiju točkica.',
+    textInvite: 'Odigraj sa mnom brzu partiju DotDuela.',
     textShare: 'Probaj DotDuel — brzu strategijsku igru s točkama za dvoje.',
     labelInvite: '➕ Pozovi prijatelja',
     labelShare: 'Podijeli DotDuel',
@@ -801,7 +801,7 @@ export const hr: Messages = {
       scanCaption: 'Skeniraj i igraj odmah!',
       ctaWin: 'Možeš li me pobijediti?',
       ctaLoss: 'Misliš da možeš bolje?',
-      ctaDraw: 'Hoćeš li prekinuti izjednačenje?',
+      ctaDraw: 'Možeš li ti presuditi?',
 
       tagDaily: 'DNEVNA ZAGONETKA',
       tagVsBot: (shape: string) => `PROTIV BOTA · ${shape.toUpperCase()}`,
@@ -817,7 +817,7 @@ export const hr: Messages = {
       aiHeadlineLoss: (level: string) => `Bot (${level}) je ovaj put bolji`,
       aiHeadlineDraw: (level: string) => `Neriješeno protiv bota (${level})`,
       aiShareTextWin: (level: string, s1: number, s2: number, shape: string, url: string) =>
-        `Bot (${level}) je pao ${s1}–${s2} na ploči „${shape}” u DotDuelu — možeš li i ti?\n${url}`,
+        `Bot (${level}) je pao ${s1}–${s2} na ploči „${shape}“ u DotDuelu — možeš li i ti?\n${url}`,
       aiShareTextLoss: (level: string, s2: number, s1: number, url: string) =>
         `Bot (${level}) me dobio ${s2}–${s1} u DotDuelu. Misliš da možeš bolje?\n${url}`,
       aiShareTextDraw: (level: string, s1: number, s2: number, url: string) =>
@@ -842,7 +842,7 @@ export const hr: Messages = {
         loserScore: number,
         url: string,
       ) =>
-        `${winnerName} – ${loserName} ${winnerScore}–${loserScore} u DotDuelu. Misliš da možeš bolje?\n${url}`,
+        `${winnerName} – ${loserName} ${winnerScore}–${loserScore} u DotDuelu, pobjeda: ${winnerName}. Misliš da možeš bolje?\n${url}`,
       hotseatShareTextDraw: (p1: string, p2: string, s1: number, s2: number, url: string) =>
         `${p1} i ${p2}: neriješeno ${s1}–${s2} u DotDuelu. Hoćeš li ti presuditi?\n${url}`,
     },
@@ -865,7 +865,7 @@ export const hr: Messages = {
     shape: 'Oblik:',
     all: 'Svi',
     emptyLocalAll: 'Na ovom uređaju još nema zabilježenih igara.',
-    emptyLocalShape: (shape: string) => `Još nema igara na ploči „${shape}”.`,
+    emptyLocalShape: (shape: string) => `Još nema igara na ploči „${shape}“.`,
     colRank: '#',
     colPlayer: 'Igrač',
     colGames: 'Igre',
@@ -927,7 +927,7 @@ export const hr: Messages = {
     statsTitle: (label: string, total: number, record: string, pct: string) =>
       `${label}: ${total} ${igara(total)} · ${record} · ${pct} pobjeda`,
     pointsTitle: (games: number, scored: number, given: number, avgS: string, avgG: string) =>
-      `Ukupno ${games} ${igara(games)}: ${scored} bod. osvojeno, ${given} bod. predano. Prosjek ${avgS} / ${avgG} po igri.`,
+      `Ukupno ${games} ${igara(games)}: ${scored} bod. osvojeno, ${given} bod. prepušteno. Prosjek ${avgS} / ${avgG} po igri.`,
     aiLabel: (level: string) => `AI protivnik, težina: ${level}`,
   },
 
@@ -974,7 +974,7 @@ export const hr: Messages = {
 
       // Hot-seat
       'hotseat-5': { title: 'Suparnici s kauča', desc: 'Odigraj 5 lokalnih igara.' },
-      'hotseat-10': { title: 'Dodaj mobitel', desc: 'Odigraj 10 lokalnih igara.' },
+      'hotseat-10': { title: 'Daj mobitel dalje', desc: 'Odigraj 10 lokalnih igara.' },
       'hotseat-50': { title: 'Legenda dnevnog boravka', desc: 'Odigraj 50 lokalnih igara.' },
       'hotseat-100': { title: 'Veteran stola', desc: 'Odigraj 100 lokalnih igara.' },
       'hotseat-500': { title: 'Junak lokalne igre', desc: 'Odigraj 500 lokalnih igara.' },
@@ -1000,7 +1000,7 @@ export const hr: Messages = {
 
       // Days played
       'days-7': { title: 'Prvi tjedan', desc: 'Igraj u 7 različitih dana.' },
-      'days-30': { title: 'Mjesečni gost', desc: 'Igraj u 30 različitih dana.' },
+      'days-30': { title: 'Stalni gost', desc: 'Igraj u 30 različitih dana.' },
       'days-100': { title: 'Sto dana', desc: 'Igraj u 100 različitih dana.' },
 
       // Milestones (total games)
@@ -1025,7 +1025,7 @@ export const hr: Messages = {
       'fire-3': { title: 'Zagrijavanje', desc: 'Pobijedi u 3 rangirane igre zaredom.' },
       'fire-5': { title: 'U plamenu', desc: 'Pobijedi u 5 rangiranih igara zaredom.' },
       'fire-7': { title: 'Usijan', desc: 'Pobijedi u 7 rangiranih igara zaredom.' },
-      'fire-10': { title: 'Pakao', desc: 'Pobijedi u 10 rangiranih igara zaredom.' },
+      'fire-10': { title: 'Inferno', desc: 'Pobijedi u 10 rangiranih igara zaredom.' },
       'fire-15': { title: 'Nezaustavljiv', desc: 'Pobijedi u 15 rangiranih igara zaredom.' },
       'fire-20': { title: 'Pomama', desc: 'Pobijedi u 20 rangiranih igara zaredom.' },
       'fire-25': { title: 'Nedodirljiv', desc: 'Pobijedi u 25 rangiranih igara zaredom.' },
@@ -1040,9 +1040,9 @@ export const hr: Messages = {
       'elo-2000': { title: 'Elita', desc: 'Dosegni rejting 2000.' },
 
       // Ranked feats
-      'ranked-time-win': { title: 'Pobjeda na sat', desc: 'Pobijedi u rangiranoj igri tako da protivniku istekne vrijeme.' },
+      'ranked-time-win': { title: 'Pobjeda na vrijeme', desc: 'Pobijedi u rangiranoj igri tako da protivniku istekne vrijeme.' },
       'ranked-upset': { title: 'Ubojica divova', desc: 'Pobijedi protivnika čiji je rejting viši od tvog za 100+ bodova.' },
-      'ranked-rematch-win': { title: 'Bez sumnje', desc: 'Pobijedi u revanšu.' },
+      'ranked-rematch-win': { title: 'Osveta je slatka', desc: 'Pobijedi u revanšu.' },
 
       // Scoring / lines
       'line-8': { title: 'Puna kuća', desc: 'Završi liniju od 8 točaka jednim potezom.' },
@@ -1154,7 +1154,7 @@ export const hr: Messages = {
       { title: 'Oboji', body: 'jednu praznu točku po potezu, naizmjence sa suparnikom.' },
       { title: 'Završi', body: 'ravnu liniju i osvoji onoliko bodova koliko je duga.' },
       { title: 'Dovrši', body: 'više linija odjednom i boduje se samo najduža; ostale postaju slobodne linije koje može uzeti bilo koji igrač.' },
-      { title: 'Uzmi', body: 'slobodnu liniju umjesto bojenja: troši tvoj potez, ali donosi njezinu punu duljinu.' },
+      { title: 'Uzmi', body: 'slobodnu liniju umjesto bojenja: troši tvoj potez, ali donosi onoliko bodova koliko je duga.' },
     ],
     welcomePlay: 'Uči kroz igru',
     welcomeTime: 'Oko 1 minute',
@@ -1166,9 +1166,9 @@ export const hr: Messages = {
     finishDone: '+4! Linija donosi bod za svaku točku.',
     double: 'Ova točka završava DVIJE linije. Dodirni je!',
     doubleDone: (n: number) => `Boduje se samo najduža linija: +${n}. Druga ostaje slobodna.`,
-    claim: 'Slobodne linije ne pripadaju nikome: Trener ju je mogao uzeti! Dodirni slobodnu liniju i uzmi je.',
+    claim: 'Slobodna linija ne pripada nikome: Trener ju je mogao uzeti! Dodirni slobodnu liniju i uzmi je.',
     claimDone: (n: number) => `+${n}! Uzimanje troši tvoj potez. Uzmi slobodne linije prije Trenera.`,
-    find: 'Tvoj potez: pronađi liniju kojoj fali samo jedna točka.',
+    find: 'Tvoj potez: pronađi liniju kojoj nedostaje samo jedna točka.',
     findMiss: 'To ne završava liniju. Potraži liniju s jednom rupom.',
     findHelp: 'Evo ih. Dulja linija donosi više bodova!',
     findDone: (n: number) => `+${n}! Dobro uočeno.`,
@@ -1184,6 +1184,6 @@ export const hr: Messages = {
     endBody: 'Znaš osnove. Je li vrijeme za pravog protivnika?',
     playBot: 'Igraj protiv bota',
     menu: 'Izbornik',
-    replay: 'Igraj vodič',
+    replay: 'Ponovi lekciju',
   },
 };

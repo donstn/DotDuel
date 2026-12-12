@@ -127,11 +127,11 @@ export const hu: Messages = {
     hotseat: 'Helyi játék',
     hotseatSub: '1 eszköz · 2 játékos.',
 
-    puzzleRankings: 'Feladvány-ranglista',
+    puzzleRankings: 'Feladványranglista',
     puzzleRankingsSub: 'A mai legjobb feladványeredmények.',
     localRankings: 'Helyi ranglista',
     localRankingsSub: 'Az eredményeid ezen az eszközön.',
-    ratedRankings: 'Rangsorolt ranglista',
+    ratedRankings: 'Elo-ranglista',
     ratedRankingsSub: 'Globális online Elo-ranglista.',
     achievements: 'Teljesítmények',
     achievementsSub: 'Jelvények, amelyeket játékkal szereztél.',
@@ -240,7 +240,7 @@ export const hu: Messages = {
     goalH: 'Cél',
     goalP: 'Szerezz több pontot, mint az ellenfeled.',
     turnH: 'Minden körben',
-    turnP: 'Tedd az egyiket, aztán a másik jön:',
+    turnP: 'Válassz egyet, aztán a másik játékos jön:',
     turnTapEmpty: 'Koppints egy üres pöttyre, hogy kiszínezd.',
     turnTapClaim:
       'Koppints egy kész, gazdátlan vonal pöttyére, és megszerzed a pontjait (új pöttyöt ekkor nem teszel le).',
@@ -304,8 +304,8 @@ export const hu: Messages = {
     showStatus: 'Állapotom mutatása a barátaimnak',
     showStatusHint:
       'Kikapcsolva a barátaid offline-nak látnak. A barátkérések továbbra is működnek, csak az élő állapotjelző rejtett.',
-    resetProgress: 'Előrehaladás törlése',
-    resetProgressConfirm: 'Törlöd az előrehaladást? A feloldott formák és szintek elvesznek.',
+    resetProgress: 'Haladás törlése',
+    resetProgressConfirm: 'Törlöd a haladásodat? A feloldott formák és szintek elvesznek.',
     resetStats: 'Statisztika törlése',
     resetStatsConfirm: 'Törlöd a statisztikát? Az eszközön minden játékos Gy/D/V előzménye törlődik.',
     renameNote:
@@ -372,7 +372,7 @@ export const hu: Messages = {
       'a jelenlegi Elo-értékszámod, a besorolójátszmák számlálója és az utolsó játék időbélyege. Forrás: minden rangsorolt meccs végén a szerveren számítjuk ki.',
     collectHistoryLead: 'Meccselőzmények:',
     collectHistory:
-      'minden rangsorolt meccsnél tároljuk mindkét játékos azonosítóját (UID), megjelenített nevét, a végső pontszámokat, az értékszám-változásokat, a táblaformát, az időkeretet, az időtartamot és azt, hogyan ért véget a játék (normál / időtúllépés / feladás).',
+      'minden rangsorolt meccsnél tároljuk mindkét játékos azonosítóját (UID), megjelenített nevét, a végső pontszámokat, az értékszámváltozásokat, a táblaformát, az időkeretet, az időtartamot és azt, hogyan ért véget a játék (normál / időtúllépés / feladás).',
     collectLiveLead: 'Élő játékállapot:',
     collectLive:
       'amíg egy többjátékos játék folyamatban van, a táblát, az órát és azt, hogy ki következik, a valós idejű adatbázisunkban tároljuk. A játék vége után röviddel töröljük.',
@@ -390,7 +390,7 @@ export const hu: Messages = {
       'az egyjátékos előrehaladásod, a bot elleni és helyi játékok statisztikái, a választott téma és az oktatóanyag megtekintésének jelzője. A böngésződ localStorage-ában tárolódnak, és sosem küldjük el őket nekünk.',
     collectAnalyticsLead: 'Analitika (csak ha elfogadod):',
     collectAnalytics:
-      'a Google Analytics által automatikusan gyűjtött események — oldalmegtekintések, eszközmodell, nyelvi beállítás, képernyőméret, névtelen munkamenet-azonosító. Rendszerünkben nincs a fiókodhoz kötve.',
+      'a Google Analytics által automatikusan gyűjtött események — oldalmegtekintések, eszközmodell, nyelvi és területi beállítás, képernyőméret, névtelen munkamenet-azonosító. Rendszerünkben nincs a fiókodhoz kötve.',
     whyH: 'Miért gyűjtjük (jogalapok)',
     whyContractLead: 'Szerződés teljesítése (6. cikk (1) bekezdés b) pont):',
     whyContract:
@@ -422,16 +422,16 @@ export const hu: Messages = {
     keepDeviceLead: 'Csak az eszközön tárolt adatok:',
     keepDevice: 'addig maradnak, amíg nem törlöd a böngészőadataidat.',
     rightsH: 'A jogaid',
-    rightsP: 'A GDPR alapján jogod van:',
+    rightsP: 'A GDPR alapján a következő jogok illetnek meg:',
     rightAccessLead: 'Hozzáférés',
     rightAccess: 'a rólad tárolt személyes adatokhoz — használd a Profilban az „Adataim letöltése” gombot.',
     rightRectifyLead: 'Helyesbítés',
-    rightRectify: 'a pontatlan adatok javítására — használd a Profilban az „Átnevezés” gombot.',
+    rightRectify: 'pontatlan adatok esetén — használd a Profilban az „Átnevezés” gombot.',
     rightEraseLead: 'Törlés',
     rightErase:
-      'a fiókod törlésére („az elfeledtetéshez való jog”) — használd a Profilban a „Fiókom törlése” gombot. A törlés azonnali.',
+      '(„az elfeledtetéshez való jog”) — használd a Profilban a „Fiókom törlése” gombot. A törlés azonnali.',
     rightPortLead: 'Adathordozhatóság',
-    rightPort: 'az adataidra — a fenti letöltés géppel olvasható JSON-fájl, amelyet máshová is magaddal vihetsz.',
+    rightPort: '— a fenti letöltés géppel olvasható JSON-fájl, amelyet máshová is magaddal vihetsz.',
     rightObjectLead: 'Tiltakozás',
     rightObject: 'az analitika ellen — használd a lenti kapcsolót, vagy első indításkor kattints az Elutasítás gombra a sávon.',
     rightComplainLead: 'Panasztétel',
@@ -442,7 +442,7 @@ export const hu: Messages = {
       'Ha törlöd a fiókodat (vagy bármilyen okból eltávolítanak), a megjelenített neved és a fiókazonosítód minden nyilvános nyilvántartásból törlődik. A más játékosok Elo-értékszámában általad okozott változásokat azonban NEM vonjuk vissza — a korábbi meccsek megváltoztathatatlanok. Az ellenfeleid megtartják értékszám-nyereségeiket és -veszteségeiket; meccselőzményeikben a neved helyén „Törölt játékos” áll.',
     cookiesH: 'Sütik és analitika',
     cookiesP:
-      'Nem használunk követő sütiket. A bejelentkezés (Supabase Auth) saját munkamenet-tárolót használ, hogy bejelentkezve maradj. A Google Analytics sütiket használ, de csak ha lent elfogadod.',
+      'Mi nem helyezünk el követő sütiket. A bejelentkezés (Supabase Auth) saját munkamenet-tárolót használ, hogy bejelentkezve maradj. A Google Analytics sütiket használ, de csak ha lent elfogadod.',
     currentChoice: 'Jelenlegi analitikai döntés:',
     choiceAccepted: 'Elfogadva',
     choiceDeclined: 'Elutasítva',
@@ -495,7 +495,7 @@ export const hu: Messages = {
     provisional: (n: number, total: number) => `Ideiglenes ${n}/${total}`,
     provisionalTitle: 'Az értékszám 10 rangsorolt játék után stabilizálódik',
     lastMatches: (n: number) => `Utolsó ${n} meccs`,
-    noMatches: 'Még nincs rangsorolt meccsed. Állj sorba a menüből.',
+    noMatches: 'Még nincs rangsorolt meccsed. Keress egyet a menüben.',
     streakH: 'Napi sorozat',
     streakEmpty: 'Fejezz be egy online játékot vagy a mai feladványt, és indul a sorozatod.',
     currentStreak: 'Jelenlegi sorozat',
@@ -524,7 +524,7 @@ export const hu: Messages = {
     exportFailed: 'Nem sikerült előkészíteni az adataidat. Próbáld újra.',
     deleteConfirmTitle: 'Törlöd a fiókodat?',
     deleteConfirmBody:
-      'Ez véglegesen eltávolítja a fiókodat, a bejelentkezésedet és a ranglistabejegyzésedet, a nevedet pedig törli a korábbi meccsekből. Az ellenfeleid megtartják értékszám-előzményeiket. Ha éppen élő játékban vagy, azt elveszíted. Ez nem vonható vissza.',
+      'Ez véglegesen eltávolítja a fiókodat, a bejelentkezésedet és a ranglistabejegyzésedet, a nevedet pedig törli a korábbi meccsekből. Az ellenfeleid megtartják értékszámelőzményeiket. Ha éppen élő játékban vagy, azt elveszíted. Ez nem vonható vissza.',
     cancel: 'Mégse',
     deleting: 'Törlés…',
     deleteForever: 'Végleges törlés',
@@ -560,7 +560,7 @@ export const hu: Messages = {
       'Ezt a nevet látja majd a többi játékos. Csak a tiéd lehet. Később átnevezheted.',
     taglineRename: 'A statisztika a fiókodhoz tartozik, nem a névhez — megmarad.',
     placeholder: 'pl. Donatas',
-    claim: 'Név lefoglalása',
+    claim: 'Lefoglalom',
     save: 'Mentés',
     signOut: 'Kijelentkezés',
     checking: 'Ellenőrzés…',
@@ -585,8 +585,8 @@ export const hu: Messages = {
   },
 
   timeControls: {
-    '1min': { label: 'Bullet', per: '1 perc játékosonként', sub: 'Gyors és őrült.' },
-    '3min': { label: 'Villám', per: '3 perc játékosonként', sub: 'Kiegyensúlyozott alap.' },
+    '1min': { label: 'Bullet', per: '1 perc játékosonként', sub: 'Pörgős és őrült.' },
+    '3min': { label: 'Villám', per: '3 perc játékosonként', sub: 'Az arany középút.' },
     '5min': { label: 'Rapid', per: '5 perc játékosonként', sub: 'Van idő gondolkodni.' },
   },
 
@@ -615,7 +615,7 @@ export const hu: Messages = {
     blockConfirm: (name: string) =>
       `Letiltod? (${name}) Nem küldhet neked barátkérést és játékmeghívást.`,
     inviteToGame: 'Meghívás játékra',
-    friendMustBeOnMenu: 'A barátodnak a menüben kell lennie',
+    friendMustBeOnMenu: 'A barátod nincs a menüben',
     invite: 'Meghívás',
     more: 'Továbbiak',
     removeFriend: 'Barát eltávolítása',
@@ -630,7 +630,7 @@ export const hu: Messages = {
     waitingForThem: 'válaszra vár',
     cancel: 'Visszavonás',
     blockedH: 'Letiltva',
-    unblock: 'Tiltás feloldása',
+    unblock: 'Feloldás',
     unblockConfirm: (name: string) =>
       `Feloldod a tiltást? (${name}) Újra küldhet neked barátkérést és játékmeghívást.`,
   },
@@ -640,7 +640,7 @@ export const hu: Messages = {
     close: 'Bezárás',
     title: (name: string) => `Meghívás: ${name}`,
     waiting: (name: string) => `Meghívó elküldve: ${name}. Várakozás az elfogadásra…`,
-    cancelInvite: 'Meghívó visszavonása',
+    cancelInvite: 'Visszavonás',
     declined: (name: string) => `${name} nem fogadta el a meghívást.`,
     sendAgain: 'Újraküldés',
     shapeH: 'Forma',
@@ -665,8 +665,8 @@ export const hu: Messages = {
     theyPickedRanked: 'Rangsorolt módot választott',
     declineFrom: (name: string) => `Meghívás elutasítása (${name})`,
     decline: 'Elutasítás',
-    acceptCasual: 'Barátságos',
-    acceptRanked: 'Rangsorolt',
+    acceptCasual: 'Igen, barátságos',
+    acceptRanked: 'Igen, rangsorolt',
     accept: 'Elfogadás',
   },
 
@@ -682,8 +682,8 @@ export const hu: Messages = {
     abortedSub: 'nem volt első lépés · értékszám nem változik',
     draw: 'Döntetlen lett a játék',
     youLost: 'Vesztettél',
-    onPoints: 'pontokon',
-    onTime: 'időn',
+    onPoints: 'pontozással',
+    onTime: 'időtúllépéssel',
     oppResigned: 'az ellenfél feladta',
     oppDisconnected: 'az ellenfél kilépett',
     youResigned: 'feladtad',
@@ -704,7 +704,7 @@ export const hu: Messages = {
     allAttemptsUsed: 'Mind a 3 próbálkozás elfogyott. Gyere vissza holnap, UTC éjfél után.',
     savingResult: 'Eredmény mentése…',
     menu: 'Menü',
-    lobby: 'Előtér',
+    lobby: 'Lobbi',
     playAgain: 'Új játék',
     leaderboard: 'Ranglista',
     tryAgainN: (n: number) => `Újra (még ${n})`,
@@ -730,7 +730,7 @@ export const hu: Messages = {
     tryLevel: (level: string) => `Jöhet a ${level}`,
     lossRunHeadline: 'Kemény bot, mi?',
     lossRunTip: 'Tipp: mielőtt kiszínezel egy pöttyöt, nézd meg, nem hagysz-e egy vonalat egyetlen pöttyre a befejezéstől. A bot ezeket befejezi.',
-    stepDown: (level: string) => `Játék: ${level}`,
+    stepDown: (level: string) => `${level} bot ellen`,
     niceOne: 'Szép volt.',
     niceOneBody: 'Ezt már teljesítetted. Jöhet egy keményebb ellenfél?',
   },
@@ -746,7 +746,7 @@ export const hu: Messages = {
     board: 'Tábla:',
     unlockHint: (nextLabel: string, n: number) =>
       `— ${nextLabel}: még ${n} rangsorolt játék után nyílik meg.`,
-    findMatch: 'Rangsorolt meccs keresése',
+    findMatch: 'Meccs keresése',
   },
 
   matchmaking: {
@@ -788,7 +788,7 @@ export const hu: Messages = {
     tryWifi: 'másik Wi-Fi-hálózattal vagy mobilnettel',
     tryBrowser: 'másik böngészővel',
     tryDisableFilters: 'a DNS-szűrők / VPN rövid kikapcsolásával',
-    tryWhitelist: (domain: string) => `engedélyezd a blokkolódban: ${domain}`,
+    tryWhitelist: (domain: string) => `${domain} engedélyezésével a blokkolódban`,
     offlineHint: 'A botok elleni egyjátékos mód offline is működik — nyisd meg a Menüt, és válaszd a Botokat.',
   },
 
@@ -939,7 +939,7 @@ export const hu: Messages = {
     nextMonth: 'Következő hónap',
     today: 'Ma',
     live: 'Folyamatban',
-    dayInfo: (shape: string, level: string) => `${shape} · ${level} ellen`,
+    dayInfo: (shape: string, level: string) => `${shape} · ${level} bot ellen`,
     players: (n: number) => `${n} játékos`,
     dayEmpty: 'Ezen a napon senki sem fejezte be a feladványt.',
     todayEmpty: 'Ma még senki sem fejezte be a feladványt. Légy te az első.',
@@ -967,7 +967,7 @@ export const hu: Messages = {
     byId: {
       // Getting started
       'first-game': { title: 'Első lépések', desc: 'Játszd le a legelső játékodat.' },
-      'first-win': { title: 'Győztes', desc: 'Nyerd meg az első játékodat.' },
+      'first-win': { title: 'Megvan az első!', desc: 'Nyerd meg az első játékodat.' },
       'first-claim': { title: 'Vonalvadász', desc: 'Szerezd meg az első gazdátlan vonaladat.' },
       'all-shapes': { title: 'Térképész', desc: 'Oldd fel az összes játszható táblaformát.' },
 
@@ -981,12 +981,12 @@ export const hu: Messages = {
       'hotseat-5': { title: 'Kanapériválisok', desc: 'Játssz 5 helyi játékot.' },
       'hotseat-10': { title: 'Add tovább a telefont', desc: 'Játssz 10 helyi játékot.' },
       'hotseat-50': { title: 'A nappali legendája', desc: 'Játssz 50 helyi játékot.' },
-      'hotseat-100': { title: 'Asztali veterán', desc: 'Játssz 100 helyi játékot.' },
+      'hotseat-100': { title: 'Társasjáték-veterán', desc: 'Játssz 100 helyi játékot.' },
       'hotseat-500': { title: 'Helyi hős', desc: 'Játssz 500 helyi játékot.' },
-      'hotseat-1000': { title: 'Az egy képernyő ura', desc: 'Játssz 1000 helyi játékot.' },
+      'hotseat-1000': { title: 'A közös képernyő ura', desc: 'Játssz 1000 helyi játékot.' },
 
       // Daily puzzle
-      'daily-first': { title: 'Napi próbálkozó', desc: 'Játszd le az első napi feladványodat.' },
+      'daily-first': { title: 'Feladványkóstoló', desc: 'Játszd le az első napi feladványodat.' },
       'daily-streak-3': { title: 'Menetrend szerint', desc: 'Játssz napi feladványt 3 egymást követő napon.' },
       'daily-streak-7': { title: 'Napi szokás', desc: 'Játssz napi feladványt 7 egymást követő napon.' },
       'daily-streak-30': { title: 'Naptárőr', desc: 'Játssz napi feladványt 30 egymást követő napon.' },
@@ -1029,10 +1029,10 @@ export const hu: Messages = {
       // Ranked win streak
       'fire-3': { title: 'Bemelegítés', desc: 'Nyerj 3 rangsorolt játékot zsinórban.' },
       'fire-5': { title: 'Lángban', desc: 'Nyerj 5 rangsorolt játékot zsinórban.' },
-      'fire-7': { title: 'Izzó', desc: 'Nyerj 7 rangsorolt játékot zsinórban.' },
+      'fire-7': { title: 'Lángoló', desc: 'Nyerj 7 rangsorolt játékot zsinórban.' },
       'fire-10': { title: 'Pokoli tűz', desc: 'Nyerj 10 rangsorolt játékot zsinórban.' },
       'fire-15': { title: 'Megállíthatatlan', desc: 'Nyerj 15 rangsorolt játékot zsinórban.' },
-      'fire-20': { title: 'Tombolás', desc: 'Nyerj 20 rangsorolt játékot zsinórban.' },
+      'fire-20': { title: 'Ámokfutás', desc: 'Nyerj 20 rangsorolt játékot zsinórban.' },
       'fire-25': { title: 'Érinthetetlen', desc: 'Nyerj 25 rangsorolt játékot zsinórban.' },
       'fire-50': { title: 'Legendás sorozat', desc: 'Nyerj 50 rangsorolt játékot zsinórban.' },
 
@@ -1045,7 +1045,7 @@ export const hu: Messages = {
       'elo-2000': { title: 'Elit', desc: 'Érj el 2000-es értékszámot.' },
 
       // Ranked feats
-      'ranked-time-win': { title: 'Versenyfutás az idővel', desc: 'Nyerj rangsorolt játékot úgy, hogy lejár az ellenfeled ideje.' },
+      'ranked-time-win': { title: 'Ketyeg az óra', desc: 'Nyerj rangsorolt játékot úgy, hogy lejár az ellenfeled ideje.' },
       'ranked-upset': { title: 'Óriásölő', desc: 'Győzz le egy nálad legalább 100 ponttal magasabb értékszámú ellenfelet.' },
       'ranked-rematch-win': { title: 'Semmi kétség', desc: 'Nyerj meg egy visszavágót.' },
 
@@ -1120,7 +1120,7 @@ export const hu: Messages = {
     tabRules: 'Szabályok',
     scenes: {
       place: {
-        title: 'Tegyél le egy pöttyöt',
+        title: 'Színezz egy pöttyöt',
         body: 'A te körödben koppints egy üres pöttyre, hogy kiszínezd. Utána az ellenfeled jön.',
       },
       corner: {
@@ -1163,7 +1163,7 @@ export const hu: Messages = {
     ],
     welcomePlay: 'Tanulj játszva',
     welcomeTime: 'Kb. 1 perc',
-    welcomeSkip: 'Tudom, hogy kell játszani',
+    welcomeSkip: 'Már tudok játszani',
     corner: 'Koppints a világító pöttyre.',
     cornerDone: '+1! A sarokpötty önmagában is egy vonal.',
     finish: 'Koppints az üres pöttyre, és befejezed a vonalat.',
@@ -1176,7 +1176,7 @@ export const hu: Messages = {
     find: 'Te jössz: keress egy vonalat, amelyből csak egy pötty hiányzik.',
     findMiss: 'Ez nem fejez be vonalat. Keress egy vonalat egyetlen hézaggal.',
     findHelp: 'Itt vannak. A hosszabb vonal többet ér!',
-    findDone: (n: number) => `+${n}! Ügyes vagy.`,
+    findDone: (n: number) => `+${n}! Jó szem!`,
     botTook: (n: number) => `Az Edző is szerzett egy vonalat (+${n}). Minden hézagot, amit hagysz, bárki elvihet!`,
     free: 'Most játszd végig. A több pont nyer!',
     idleHint: 'Tipp: van egy vonal egyetlen hézaggal. Vidd el!',
@@ -1189,6 +1189,6 @@ export const hu: Messages = {
     endBody: 'Az alapokat már tudod. Jöhet egy igazi ellenfél?',
     playBot: 'Játék bot ellen',
     menu: 'Menü',
-    replay: 'Az oktató lejátszása',
+    replay: 'Lecke indítása',
   },
 };

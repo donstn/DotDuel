@@ -300,6 +300,11 @@ export const es: Messages = {
     done: 'Hecho',
     months: ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.'],
     entries: {
+      'Beta 0.6.1.0': {
+        changes: [
+          "Nuevos idiomas: húngaro (Magyar) y croata (Hrvatski).",
+        ],
+      },
       'Beta 0.5.1.0': {
         changes: [
           "El tema navideño ahora tiene sus propios sonidos: tintineo de bolas, cascabeles de trineo, «Jingle Bells» al ganar y una fogata crepitante.",

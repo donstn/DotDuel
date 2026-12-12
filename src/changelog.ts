@@ -32,6 +32,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'Beta 0.6.1.0',
+    date: '2026-12-12',
+    changes: [
+      {
+        kind: 'added',
+        text: 'New languages: Hungarian (Magyar) and Croatian (Hrvatski).',
+      },
+    ],
+  },
+  {
     version: 'Beta 0.6.0.0',
     date: '2026-11-21',
     webOnly: true,

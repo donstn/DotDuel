@@ -3,6 +3,17 @@
 All notable changes to DotDuel will be documented in this file. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.6.1.0] - 2026-12-12
+
+### Added
+
+- **Hungarian (hu) and Croatian (hr) languages** in the React app and the
+  Godot game (`src/i18n/hu.ts`, `hr.ts`; Godot blocks in `strings.gd`, `lang.gd`
+  plural rule for hr; Android `values-hu`/`values-hr`). Auto-detected from
+  `hu*`/`hr*` browser/device languages. Changelog history stays English for
+  both (by choice). Translated + 3 review passes each (accuracy, grammar,
+  gaming terms/length); no native human check yet.
+
 ## [0.6.0.0] - 2026-11-21
 
 ### Changed

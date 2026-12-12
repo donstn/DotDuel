@@ -6,8 +6,8 @@ extends Node
 
 signal changed
 
-const CODES := ["en", "lt", "es", "pt", "pl", "cs"]
-const NAMES := {"en": "English", "lt": "Lietuvių", "es": "Español", "pt": "Português (BR)", "pl": "Polski", "cs": "Čeština"}
+const CODES := ["en", "lt", "es", "pt", "pl", "cs", "hu", "hr"]
+const NAMES := {"en": "English", "lt": "Lietuvių", "es": "Español", "pt": "Português (BR)", "pl": "Polski", "cs": "Čeština", "hu": "Magyar", "hr": "Hrvatski"}
 const WEB_KEY := "dotduel:lang:v1"
 
 var code := "en"
@@ -94,6 +94,12 @@ func _form(c: int) -> int:
 			return 2
 		"pl":
 			if c == 1:
+				return 0
+			if m10 >= 2 and m10 <= 4 and (m100 < 12 or m100 > 14):
+				return 1
+			return 2
+		"hr":
+			if m10 == 1 and m100 != 11:
 				return 0
 			if m10 >= 2 and m10 <= 4 and (m100 < 12 or m100 > 14):
 				return 1

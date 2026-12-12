@@ -22,7 +22,7 @@ import { en, type Messages } from './en';
 
 export type { Messages } from './en';
 
-export type Lang = 'en' | 'lt' | 'es' | 'pt' | 'pl' | 'cs';
+export type Lang = 'en' | 'lt' | 'es' | 'pt' | 'pl' | 'cs' | 'hu' | 'hr';
 
 /** Order here = order in the language picker. `label` is shown in its own language. */
 export const LANGS: { code: Lang; label: string }[] = [
@@ -32,6 +32,8 @@ export const LANGS: { code: Lang; label: string }[] = [
   { code: 'pt', label: 'Português' },
   { code: 'pl', label: 'Polski' },
   { code: 'cs', label: 'Čeština' },
+  { code: 'hu', label: 'Magyar' },
+  { code: 'hr', label: 'Hrvatski' },
 ];
 
 // English ships in the main bundle; every other language is its own chunk,
@@ -42,6 +44,8 @@ const LOADERS: Record<Exclude<Lang, 'en'>, () => Promise<Messages>> = {
   pt: () => import('./pt').then((m) => m.pt),
   pl: () => import('./pl').then((m) => m.pl),
   cs: () => import('./cs').then((m) => m.cs),
+  hu: () => import('./hu').then((m) => m.hu),
+  hr: () => import('./hr').then((m) => m.hr),
 };
 const loaded: Partial<Record<Lang, Messages>> = { en };
 
@@ -62,7 +66,7 @@ const STORAGE_KEY = 'dotduel:lang:v1';
 
 function isLang(v: unknown): v is Lang {
   return (
-    v === 'en' || v === 'lt' || v === 'es' || v === 'pt' || v === 'pl' || v === 'cs'
+    v === 'en' || v === 'lt' || v === 'es' || v === 'pt' || v === 'pl' || v === 'cs' || v === 'hu' || v === 'hr'
   );
 }
 
@@ -89,6 +93,8 @@ function matchTag(tags: readonly (string | undefined)[]): Lang | null {
     if (l.startsWith('pt')) return 'pt';
     if (l.startsWith('pl')) return 'pl';
     if (l.startsWith('cs')) return 'cs';
+    if (l.startsWith('hu')) return 'hu';
+    if (l.startsWith('hr')) return 'hr';
   }
   return null;
 }

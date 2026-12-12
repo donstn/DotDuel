@@ -8,6 +8,8 @@ import { es } from '../../src/i18n/es';
 import { pt } from '../../src/i18n/pt';
 import { pl } from '../../src/i18n/pl';
 import { cs } from '../../src/i18n/cs';
+import { hu } from '../../src/i18n/hu';
+import { hr } from '../../src/i18n/hr';
 import type { Messages } from '../../src/i18n/en';
 import { CHANGELOG } from '../../src/changelog';
 import { APP_VERSION } from '../../src/version';
@@ -15,7 +17,7 @@ import { ACHIEVEMENTS, ACHIEVEMENT_TRACKS } from '../../src/achievements/catalog
 
 const EFFECTIVE_DATE = '25 May 2026';
 const CONTACT_EMAIL = 'donstn@gmail.com';
-const LANGS: Record<string, Messages> = { en, lt, es, pt, pl, cs };
+const LANGS: Record<string, Messages> = { en, lt, es, pt, pl, cs, hu, hr };
 
 type Block = ['h' | 'p', string] | ['li', string, string];
 

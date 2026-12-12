@@ -1,5 +1,6 @@
 extends Node
-## Minimal Supabase client: Google sign-in (PKCE), session refresh, PostgREST,
+## Minimal Supabase client: Google sign-in (PKCE; on Android the phone's account
+## picker + ID token), session refresh, PostgREST,
 ## RPC and Edge Function calls. On the web the session lives in the SAME
 ## localStorage key supabase-js uses, so signing in on dotduel.com carries over.
 
@@ -10,6 +11,11 @@ const KEY := "sb_publishable_wV3b7zFPGVvPt6No3OnJRQ_S7tJA6iY"
 const STORAGE_KEY := "sb-ggyjxayazxbjvjbeecxa-auth-token"
 const VERIFIER_KEY := "dotduel-godot-pkce-verifier"
 const DESKTOP_PORT := 5173
+## Google's WEB OAuth client (the one on Supabase's Google provider), so the
+## Android ID token's audience passes grant_type=id_token. Public by design.
+## The Android OAuth clients (package com.dotduel.app + signing SHA-1s) only
+## have to exist in the same Google Cloud project.
+const GOOGLE_WEB_CLIENT_ID := "20053192504-c3o1brq2kdsg8q0k2bj9k4l8ur5iqc66.apps.googleusercontent.com"
 
 var session := {}
 var auth_error := ""
@@ -82,6 +88,8 @@ func _adopt(token_response: Dictionary) -> void:
 func sign_out() -> void:
 	if signed_in():
 		await http(HTTPClient.METHOD_POST, "/auth/v1/logout?scope=local", {})
+	if Native.android():
+		Native.plugin.googleSignOut()
 	session = {}
 	_save_session()
 	auth_changed.emit()
@@ -138,6 +146,9 @@ func sign_in_google() -> void:
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("localStorage.setItem('%s', '%s'); location.href = %s;" % [VERIFIER_KEY, verifier, JSON.stringify(url)], true)
 		return
+	if Native.android():
+		await _sign_in_android()
+		return
 	# Desktop: catch the redirect on a loopback port, then exchange the code.
 	_server = TCPServer.new()
 	if _server.listen(DESKTOP_PORT, "127.0.0.1") != OK:
@@ -149,6 +160,28 @@ func sign_in_google() -> void:
 	_server.stop()
 	if code != "":
 		await _exchange(code, verifier)
+
+
+## Android: the phone's own account picker (Credential Manager, in the
+## DotDuelNative plugin) gives a Google ID token; Supabase swaps it for a session.
+func _sign_in_android() -> void:
+	Native.plugin.googleSignIn(GOOGLE_WEB_CLIENT_ID)
+	var r: Array = await Native.google_result
+	if not r[0]:
+		if str(r[1]).begins_with("NoCredentialException"):
+			push_warning("sign-in failed: " + str(r[1]))
+			auth_error = Lang.a("signIn.errNoAccount")
+		elif r[1] != "cancelled":
+			auth_error = _fail(str(r[1]))
+		auth_changed.emit()
+		return
+	var res := await _raw(HTTPClient.METHOD_POST, "/auth/v1/token?grant_type=id_token", {"provider": "google", "id_token": r[1]}, false)
+	if res.ok and res.data is Dictionary and res.data.has("access_token"):
+		_adopt(res.data)
+		Realtime.set_token(session.access_token)
+	else:
+		auth_error = _fail(str(res.data.get("msg", res.data.get("error_description", res.code)) if res.data is Dictionary else res.code), res.code == 0)
+	auth_changed.emit()
 
 
 func _wait_desktop_code() -> String:

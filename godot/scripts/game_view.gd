@@ -41,7 +41,7 @@ var WAIT_COL: Color = Look.pending_col
 var shape := "triangle"
 var level := 3  # 0 = hot-seat
 var auto_p1 := false  # demo mode: a bot plays P1 too
-var challenge := {}  # from a friend's challenge link (Challenge.decode)
+var challenge := {}  # daily puzzle: a friend's score to beat (Challenge.decode)
 var bot_speed := 1.0
 
 var b: BoardDef
@@ -890,7 +890,7 @@ func _intro() -> void:
 	_update_turn()
 	await get_tree().create_timer(0.55).timeout
 	if not challenge.is_empty():
-		_toast(Lang.t("ch_goal", [int(challenge.mine), int(challenge.bot)]))
+		_toast(Lang.t("ch_goal", [int(challenge.score)]))
 	_after_move(false)
 
 
@@ -1567,11 +1567,11 @@ func _game_over() -> void:
 	var lines: Array = []
 	if finished_reason == "resign":
 		lines.push_front(Lang.a("gameOver.youResigned"))
-	if not challenge.is_empty() and mode == "ai":
-		var won := finished_reason != "resign" and Challenge.beaten(challenge, s.scores[1], s.scores[2])
-		Track.event("challenge_finished", {"shape": shape, "difficulty": level, "beaten": won})
-		lines.push_front(Lang.t("ch_line", [str(challenge.name) if str(challenge.name) != "" else "?", int(challenge.mine), int(challenge.bot)]))
-		lines.push_front(Lang.t("ch_line", [Lang.t("you"), s.scores[1], s.scores[2]]))
+	if mode == "daily" and not challenge.is_empty():
+		var won: bool = s.scores[1] > int(challenge.score)
+		Track.event("challenge_finished", {"beaten": won})
+		lines.push_front(Lang.t("ch_line", [str(challenge.name) if str(challenge.name) != "" else "?", int(challenge.score)]))
+		lines.push_front(Lang.t("ch_line", [Lang.t("you"), s.scores[1]]))
 		lines.push_front(Lang.t("ch_won") if won else Lang.t("ch_lost"))
 	if mode == "daily":
 		await _daily_over(title, col, lines)
@@ -2313,8 +2313,8 @@ func _can_share() -> bool:
 func _share_text() -> String:
 	var code := str(Online.profile.get("referral_code", "")) if Supa.signed_in() and Online.profile.get("referral_code") != null else ""
 	var url := "https://www.dotduel.com/" + ("?ref=" + code.uri_encode() if code != "" else "")
-	if mode == "ai" and not auto_p1 and level >= 1 and shape in Challenge.SHAPES:
-		url = Challenge.url(shape, level, s.scores[1], s.scores[2], _human_name(), code)
+	if mode == "daily":
+		url = Challenge.url(Daily.today_key(), s.scores[1], _human_name(), code)
 	var r := "share.result."
 	var sh := Lang.a("shapes." + shape)
 	var s1: int = s.scores[1]

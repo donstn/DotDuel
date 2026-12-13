@@ -718,6 +718,8 @@ func start_daily() -> void:
 	var g := GameView.new()
 	g.setup(def.shape, def.level)
 	g.mode = "daily"
+	if not challenge.is_empty() and challenge.date == Daily.today_key():
+		g.challenge = challenge
 	g.s = Daily.opening_state(g.b, def.opening)
 	g.shown_left = g.s.points_left(g.b)
 	g.shown_score = [0.0, float(g.s.scores[1]), float(g.s.scores[2])]
@@ -735,6 +737,7 @@ func start_daily() -> void:
 
 
 var _daily_loading := false
+var challenge := {}  # accepted from a friend's link (Challenge), for today's puzzle
 
 
 func _after_daily() -> void:
@@ -828,26 +831,31 @@ func show_welcome() -> void:
 	body.add_child(guide)
 
 
-## A friend's challenge link (Challenge): same board and bot, beat their result.
+## A friend's challenge link (Challenge): beat their score on the daily puzzle.
+## An older day's puzzle is gone, so that card just offers today's.
 func show_challenge(ch: Dictionary) -> void:
-	Track.event("challenge_opened", {"shape": ch.shape, "difficulty": ch.level})
+	var today: bool = ch.date == Daily.today_key()
+	Track.event("challenge_opened", {"today": today})
 	var who: String = ch.name
 	var body := open_overlay(Lang.t("ch_title", [who]) if who != "" else Lang.t("ch_title_anon"), false, false, true)
-	var res := UI.label("%d–%d" % [int(ch.mine), int(ch.bot)], 64, UI.ACCENT, true, 6)
-	body.add_child(res)
-	var setup := UI.label(Lang.t("ch_setup", [Lang.t("level_%d" % int(ch.level)), Lang.t("shape_" + str(ch.shape))]), 26, UI.TEXT, false, 3)
-	setup.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(setup)
-	var ask := UI.label(Lang.t("ch_ask_more") if int(ch.mine) > int(ch.bot) else Lang.t("ch_ask_better"), 30, UI.TEXT, true, 4)
+	body.add_child(UI.label(str(int(ch.score)), 72, UI.ACCENT, true, 6))
+	var ask := UI.label(Lang.t("ch_daily") if today else Lang.t("ch_daily_old"), 28, UI.TEXT, true, 4)
 	ask.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(ask)
-	var go := UI.art_button(Lang.t("ch_accept"), UI.PRIMARY_BTN, 520, 110, 34, Look.tone(Color("0c2416")))
+	var go := UI.art_button(Lang.t("ch_accept") if today else Lang.t("ch_today"), UI.PRIMARY_BTN, 520, 110, 34, Look.tone(Color("0c2416")))
 	go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	go.pressed.connect(func():
-		Track.event("challenge_accepted", {"shape": ch.shape, "difficulty": ch.level})
+		Track.event("challenge_accepted", {"today": today, "signed_in": Supa.signed_in()})
 		Store.set_setting("tutorialSeen", true)
+		if today:
+			challenge = ch
 		close_overlay()
-		start_game(false, {}, ch))
+		if Supa.signed_in():
+			start_daily()
+		else:
+			Challenge.remember(ch)
+			sign_in()
+			toast(Lang.t("ch_signin")))
 	body.add_child(go)
 	var later := UI.plain_button(Lang.t("ch_later"), false, 22)
 	later.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -1668,14 +1676,9 @@ func _leave_online(to_menu := false) -> void:
 		online_ui.show()
 
 
-func start_game(auto := false, resume := {}, challenge := {}) -> void:
+func start_game(auto := false, resume := {}) -> void:
 	where = "game"
 	var g := GameView.new()
-	if not challenge.is_empty():
-		hot_seat = false
-		shape = challenge.shape
-		level = challenge.level
-		g.challenge = challenge
 	if not resume.is_empty():
 		hot_seat = resume.mode == "hotseat"
 		shape = resume.shape
@@ -1698,7 +1701,7 @@ func start_game(auto := false, resume := {}, challenge := {}) -> void:
 	g.back_requested.connect(show_setup)
 	g.settings_requested.connect(show_settings)
 	g.howto_requested.connect(show_howto.bind("rules"))
-	g.rematch_requested.connect(start_game.bind(auto, {}, challenge))
+	g.rematch_requested.connect(start_game.bind(auto))
 	g.play_requested.connect(func(sh: String, lv: int):
 		shape = sh
 		level = lv

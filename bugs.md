@@ -8,6 +8,25 @@ Entries are dated and grouped by symptom domain. Most recent first within each s
 
 ---
 
+## 🪟 Godot popups / layout
+
+### Streak card full-height with title off-screen — Android only (Godot app vc22 — 2026-12-03)
+
+**Symptom**
+- Android streak popup ("Žaidžiate internetu jau 17 dienų iš eilės…"): the panel fills the whole screen, the 🔥 and the title ribbon sit above the top edge, and the text and button are squeezed at the top with an empty panel below.
+
+**Root cause**
+- Only the Android build adds the reminder line (`UI.hint`, autowrap, no minimum width). An autowrapped Label is measured at width ~1 before layout, so it reports a very tall minimum height. `open_overlay` set `panel.size` from that minimum once and never shrank it back, so the panel ended up 1832 px tall on a 1560 px screen (y = −136).
+
+**Fix**
+- `95bc176` (vc23): `open_overlay` re-centres on `body.minimum_size_changed`, and the reminder hint gets a 480 px minimum width. vc22 (the build players had until then) does **not** include it; the vc23 build was killed for low memory on 2026-11-30 and only built on 2026-12-03.
+- Regression test: `godot/tests/streak_test.tscn` (fails on the vc22 code, passes with the fix).
+
+**Forward note**
+- Any new `open_overlay` card with an autowrap Label: give it a `custom_minimum_size.x`, and run the headless test pattern above on the card.
+
+---
+
 ## 🎨 Rendering / GPU
 
 ### Endgame flicker → black screen on Square / Rectangle (Alpha 0.2.7.2 — 2026-05-31)

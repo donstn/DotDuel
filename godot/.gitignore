@@ -8,3 +8,6 @@ build/
 android-plugin/build/
 android-plugin/.gradle/
 android-plugin/local.properties
+
+# Slim web export template (built from engine-build/custom.py, see engine-build/README.md)
+engine-build/*.zip

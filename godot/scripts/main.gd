@@ -69,7 +69,11 @@ func _ready() -> void:
 	while Time.get_ticks_msec() - t0 < 5000 and not (Supa.is_ready and (not Supa.signed_in() or Online.profile_loaded)):
 		await get_tree().process_frame
 	var saved := Store.load_active()
-	if not saved.is_empty():
+	var ch := Challenge.from_page()
+	if not ch.is_empty():
+		show_menu()
+		show_challenge(ch)
+	elif not saved.is_empty():
 		start_game(false, saved)
 	else:
 		show_menu()
@@ -822,6 +826,36 @@ func show_welcome() -> void:
 	guide.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	guide.pressed.connect(open_guide)
 	body.add_child(guide)
+
+
+## A friend's challenge link (Challenge): same board and bot, beat their result.
+func show_challenge(ch: Dictionary) -> void:
+	Track.event("challenge_opened", {"shape": ch.shape, "difficulty": ch.level})
+	var who: String = ch.name
+	var body := open_overlay(Lang.t("ch_title", [who]) if who != "" else Lang.t("ch_title_anon"), false, false, true)
+	var res := UI.label("%d–%d" % [int(ch.mine), int(ch.bot)], 64, UI.ACCENT, true, 6)
+	body.add_child(res)
+	var setup := UI.label(Lang.t("ch_setup", [Lang.t("level_%d" % int(ch.level)), Lang.t("shape_" + str(ch.shape))]), 26, UI.TEXT, false, 3)
+	setup.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(setup)
+	var ask := UI.label(Lang.t("ch_ask_more") if int(ch.mine) > int(ch.bot) else Lang.t("ch_ask_better"), 30, UI.TEXT, true, 4)
+	ask.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(ask)
+	var go := UI.art_button(Lang.t("ch_accept"), UI.PRIMARY_BTN, 520, 110, 34, Look.tone(Color("0c2416")))
+	go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	go.pressed.connect(func():
+		Track.event("challenge_accepted", {"shape": ch.shape, "difficulty": ch.level})
+		Store.set_setting("tutorialSeen", true)
+		close_overlay()
+		start_game(false, {}, ch))
+	body.add_child(go)
+	var later := UI.plain_button(Lang.t("ch_later"), false, 22)
+	later.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	later.pressed.connect(func():
+		close_overlay()
+		if not bool(Store.settings.tutorialSeen) and int(Store.settings.gamesPlayed) == 0:
+			show_welcome())
+	body.add_child(later)
 
 
 func icon_button(glyph: String) -> TextureButton:
@@ -1634,9 +1668,14 @@ func _leave_online(to_menu := false) -> void:
 		online_ui.show()
 
 
-func start_game(auto := false, resume := {}) -> void:
+func start_game(auto := false, resume := {}, challenge := {}) -> void:
 	where = "game"
 	var g := GameView.new()
+	if not challenge.is_empty():
+		hot_seat = false
+		shape = challenge.shape
+		level = challenge.level
+		g.challenge = challenge
 	if not resume.is_empty():
 		hot_seat = resume.mode == "hotseat"
 		shape = resume.shape
@@ -1659,7 +1698,7 @@ func start_game(auto := false, resume := {}) -> void:
 	g.back_requested.connect(show_setup)
 	g.settings_requested.connect(show_settings)
 	g.howto_requested.connect(show_howto.bind("rules"))
-	g.rematch_requested.connect(start_game.bind(auto))
+	g.rematch_requested.connect(start_game.bind(auto, {}, challenge))
 	g.play_requested.connect(func(sh: String, lv: int):
 		shape = sh
 		level = lv

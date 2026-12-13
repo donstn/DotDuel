@@ -77,11 +77,38 @@ func _process(delta: float) -> void:
 
 # ---------------------------------------------------------------- friends
 
+## One load at a time: a call during a load asks for one more pass after it,
+## so a slow older answer can't overwrite a newer one.
+var _busy := {}
+
+
+func _single(kind: String, job: Callable) -> void:
+	if _busy.has(kind):
+		_busy[kind] = true
+		return
+	_busy[kind] = false
+	while true:
+		await job.call()
+		if not _busy.get(kind, false):
+			break
+		_busy[kind] = false
+	_busy.erase(kind)
+
+
 func load_friends() -> void:
+	await _single("friends", _load_friends_once)
+
+
+func load_invites() -> void:
+	await _single("invites", _load_invites_once)
+
+
+func _load_friends_once() -> void:
 	if _me == "":
 		return
+	var who := _me
 	var res: Dictionary = await Supa.http(HTTPClient.METHOD_GET, "/rest/v1/friendships?select=*&or=(uid_a.eq.%s,uid_b.eq.%s)" % [_me, _me])
-	if not res.ok or not res.data is Array:
+	if who != _me or not res.ok or not res.data is Array:
 		return  # keep the last good lists
 	var f := []
 	var i := []
@@ -241,9 +268,10 @@ func mark_offline() -> void:
 
 # ---------------------------------------------------------------- invites
 
-func load_invites() -> void:
+func _load_invites_once() -> void:
 	if _me == "":
 		return
+	var who := _me
 	var now := Time.get_unix_time_from_system() * 1000.0
 	var live := func(rows: Array) -> Array:
 		var out := rows.filter(func(r): return r.get("expires_at") == null or _ms(r.expires_at) >= now)
@@ -251,6 +279,8 @@ func load_invites() -> void:
 		return out
 	var a := await Supa.select("invites", "select=*&status=eq.pending&to_uid=eq." + _me)
 	var b := await Supa.select("invites", "select=*&status=eq.pending&from_uid=eq." + _me)
+	if who != _me:
+		return
 	var na: Array = live.call(a)
 	var nb: Array = live.call(b)
 	if na != invites_in or nb != invites_out:

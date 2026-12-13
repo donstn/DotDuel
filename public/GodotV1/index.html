@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <!-- The admin dashboard is part of the React app, now at /classic/. -->
-<script>if (location.hash === '#admin') location.replace('/classic/#admin');</script>
+<script>if (location.hash === '#admin') location.replace('/classic/#admin');
+try { var dc = new URLSearchParams(location.search).get('c'); if (dc) sessionStorage.setItem('dotduel:challenge', dc); } catch (e) {}</script>
 <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0c1d14">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -265,7 +266,7 @@ const LOADER = (function () {
 </script>
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":4994348,"index.wasm":27715589},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":5003040,"index.wasm":27715589},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

@@ -69,7 +69,11 @@ func _ready() -> void:
 	while Time.get_ticks_msec() - t0 < 5000 and not (Supa.is_ready and (not Supa.signed_in() or Online.profile_loaded)):
 		await get_tree().process_frame
 	var saved := Store.load_active()
-	if not saved.is_empty():
+	var ch := Challenge.from_page()
+	if not ch.is_empty():
+		show_menu()
+		show_challenge(ch)
+	elif not saved.is_empty():
 		start_game(false, saved)
 	else:
 		show_menu()
@@ -714,6 +718,8 @@ func start_daily() -> void:
 	var g := GameView.new()
 	g.setup(def.shape, def.level)
 	g.mode = "daily"
+	if not challenge.is_empty() and challenge.date == Daily.today_key():
+		g.challenge = challenge
 	g.s = Daily.opening_state(g.b, def.opening)
 	g.shown_left = g.s.points_left(g.b)
 	g.shown_score = [0.0, float(g.s.scores[1]), float(g.s.scores[2])]
@@ -731,6 +737,7 @@ func start_daily() -> void:
 
 
 var _daily_loading := false
+var challenge := {}  # accepted from a friend's link (Challenge), for today's puzzle
 
 
 func _after_daily() -> void:
@@ -822,6 +829,41 @@ func show_welcome() -> void:
 	guide.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	guide.pressed.connect(open_guide)
 	body.add_child(guide)
+
+
+## A friend's challenge link (Challenge): beat their score on the daily puzzle.
+## An older day's puzzle is gone, so that card just offers today's.
+func show_challenge(ch: Dictionary) -> void:
+	var today: bool = ch.date == Daily.today_key()
+	Track.event("challenge_opened", {"today": today})
+	var who: String = ch.name
+	var body := open_overlay(Lang.t("ch_title", [who]) if who != "" else Lang.t("ch_title_anon"), false, false, true)
+	body.add_child(UI.label(str(int(ch.score)), 72, UI.ACCENT, true, 6))
+	var ask := UI.label(Lang.t("ch_daily") if today else Lang.t("ch_daily_old"), 28, UI.TEXT, true, 4)
+	ask.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(ask)
+	var go := UI.art_button(Lang.t("ch_accept") if today else Lang.t("ch_today"), UI.PRIMARY_BTN, 520, 110, 34, Look.tone(Color("0c2416")))
+	go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	go.pressed.connect(func():
+		Track.event("challenge_accepted", {"today": today, "signed_in": Supa.signed_in()})
+		Store.set_setting("tutorialSeen", true)
+		if today:
+			challenge = ch
+		close_overlay()
+		if Supa.signed_in():
+			start_daily()
+		else:
+			Challenge.remember(ch)
+			sign_in()
+			toast(Lang.t("ch_signin")))
+	body.add_child(go)
+	var later := UI.plain_button(Lang.t("ch_later"), false, 22)
+	later.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	later.pressed.connect(func():
+		close_overlay()
+		if not bool(Store.settings.tutorialSeen) and int(Store.settings.gamesPlayed) == 0:
+			show_welcome())
+	body.add_child(later)
 
 
 func icon_button(glyph: String) -> TextureButton:

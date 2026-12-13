@@ -41,6 +41,7 @@ var WAIT_COL: Color = Look.pending_col
 var shape := "triangle"
 var level := 3  # 0 = hot-seat
 var auto_p1 := false  # demo mode: a bot plays P1 too
+var challenge := {}  # daily puzzle: a friend's score to beat (Challenge.decode)
 var bot_speed := 1.0
 
 var b: BoardDef
@@ -860,6 +861,12 @@ func _draw_pending(n: Node2D) -> void:
 		_dash(n, ends[0], ends[1], Color(WAIT_COL, 0.95), r * 0.2, 0.0)
 
 
+## What the overlay / pending layers last drew: they redraw only when this
+## changes or something on them animates (saves battery on phones).
+var _overlay_key := []
+var _pending_key := []
+
+
 func _draw_overlay(n: Node2D) -> void:
 	if coach:
 		_draw_coach(n)
@@ -888,6 +895,8 @@ func _intro() -> void:
 	_update_hud()
 	_update_turn()
 	await get_tree().create_timer(0.55).timeout
+	if not challenge.is_empty():
+		_toast(Lang.t("ch_goal", [int(challenge.score)]))
 	_after_move(false)
 
 
@@ -952,8 +961,18 @@ func _bot_turn() -> void:
 	cards[s.current].think.visible = true
 	var me := s.current
 	var lvl := level if me == 2 else 3
-	var a := coach.bot_action(s) if coach else AI.pick(s, b, lvl, me)
-	await get_tree().create_timer((coach.bot_delay() - 0.28) if coach else randf_range(0.5, 0.85) / bot_speed).timeout
+	var wait := (coach.bot_delay() - 0.28) if coach else randf_range(0.5, 0.85) / bot_speed
+	var t0 := Time.get_ticks_msec()
+	var a: int
+	if coach:
+		a = coach.bot_action(s)
+	else:
+		a = await AI.pick_spread(s, b, lvl, me, get_tree())
+	if not is_inside_tree():
+		return
+	wait -= (Time.get_ticks_msec() - t0) / 1000.0
+	if wait > 0.0:
+		await get_tree().create_timer(wait).timeout
 	if not is_inside_tree():
 		return
 	aim_dot = a if a >= 0 else b.lines[GState.claim_line(a)][0]
@@ -1506,9 +1525,16 @@ func _process(delta: float) -> void:
 		_sync_coach(delta)
 	_sync_fire()
 	if overlay_layer:
-		overlay_layer.queue_redraw()
-	if pending_layer and s.pending.size() > 0 and show_rings():
-		pending_layer.queue_redraw()
+		var live := coach != null or hover_dot >= 0 or aim_dot >= 0
+		var key := [last_dot, hover_dot, aim_dot, r]
+		if live or key != _overlay_key:
+			_overlay_key = key
+			overlay_layer.queue_redraw()
+	if pending_layer:
+		var pkey := [s.get_instance_id(), show_rings(), r]
+		if pkey != _pending_key:
+			_pending_key = pkey
+			pending_layer.queue_redraw()
 	if shake > 0.05 and not tree:  # a tree doesn't shake when a bauble goes on
 		holder.position = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake
 		shake = lerpf(shake, 0.0, minf(1.0, delta * 12.0))
@@ -1564,6 +1590,12 @@ func _game_over() -> void:
 	var lines: Array = []
 	if finished_reason == "resign":
 		lines.push_front(Lang.a("gameOver.youResigned"))
+	if mode == "daily" and not challenge.is_empty():
+		var won: bool = s.scores[1] > int(challenge.score)
+		Track.event("challenge_finished", {"beaten": won})
+		lines.push_front(Lang.t("ch_line", [str(challenge.name) if str(challenge.name) != "" else "?", int(challenge.score)]))
+		lines.push_front(Lang.t("ch_line", [Lang.t("you"), s.scores[1]]))
+		lines.push_front(Lang.t("ch_won") if won else Lang.t("ch_lost"))
 	if mode == "daily":
 		await _daily_over(title, col, lines)
 		return
@@ -2304,6 +2336,8 @@ func _can_share() -> bool:
 func _share_text() -> String:
 	var code := str(Online.profile.get("referral_code", "")) if Supa.signed_in() and Online.profile.get("referral_code") != null else ""
 	var url := "https://www.dotduel.com/" + ("?ref=" + code.uri_encode() if code != "" else "")
+	if mode == "daily":
+		url = Challenge.url(Daily.today_key(), s.scores[1], _human_name(), code)
 	var r := "share.result."
 	var sh := Lang.a("shapes." + shape)
 	var s1: int = s.scores[1]

@@ -197,8 +197,7 @@ func _lobby() -> void:
 	var out := UI.art_button(Lang.t("sign_out"), UI.PILL_BTN, 210, 70, 22)
 	out.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	out.pressed.connect(func():
-		await Supa.sign_out()
-		main.show_menu())
+		await main.sign_out())
 	hb.add_child(out)
 	vb.add_child(card)
 

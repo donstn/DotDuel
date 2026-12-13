@@ -178,16 +178,43 @@ static func _deep(s: GState, b: BoardDef, me: int) -> int:
 	var best: int = acts[0]
 	var best_value := -INF
 	for a in acts:
-		var after := s.apply(b, a)
-		var worst := INF
-		if after.finished:
-			worst = _diff(after, me)
-		else:
-			for reply in _by_threat(after, b, Array(after.actions(b))):
-				worst = min(worst, _follow_up(after.apply(b, reply), me, b))
-				if worst <= best_value:
-					break
+		var worst := _worst_after(s, b, me, a, best_value)
 		if worst > best_value:
 			best_value = worst
 			best = a
 	return best
+
+
+## Same choice as pick(), but the Impossible bot's search yields a frame
+## whenever it has used ~6 ms, so cheap phones don't stutter while it thinks
+## (the web build has no threads).
+static func pick_spread(s: GState, b: BoardDef, level: int, me: int, tree: SceneTree) -> int:
+	if level < 5:
+		return pick(s, b, level, me)
+	var acts := _by_threat(s, b, _shuffled(s.actions(b)))
+	var best: int = acts[0]
+	var best_value := -INF
+	var t0 := Time.get_ticks_usec()
+	for a in acts:
+		var worst := _worst_after(s, b, me, a, best_value)
+		if worst > best_value:
+			best_value = worst
+			best = a
+		if Time.get_ticks_usec() - t0 > 6000:
+			await tree.process_frame
+			t0 = Time.get_ticks_usec()
+	return best
+
+
+## The worst outcome for `me` after playing `a` (opponent's best reply, then
+## my best follow-up); stops early once it can't beat `best_value`.
+static func _worst_after(s: GState, b: BoardDef, me: int, a: int, best_value: float) -> float:
+	var after := s.apply(b, a)
+	if after.finished:
+		return _diff(after, me)
+	var worst := INF
+	for reply in _by_threat(after, b, Array(after.actions(b))):
+		worst = min(worst, _follow_up(after.apply(b, reply), me, b))
+		if worst <= best_value:
+			break
+	return worst

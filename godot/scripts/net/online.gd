@@ -68,6 +68,9 @@ func _on_auth() -> void:
 		profile_loaded = false
 		Realtime.unsubscribe(_pair_topic)
 		Realtime.unsubscribe(_lock_topic)
+		_hb.stop()
+		_holding_lock = false
+		_cleanup_match()
 		_pair_topic = ""
 		_lock_topic = ""
 		profile_changed.emit()
@@ -150,10 +153,12 @@ func lock_state() -> String:
 	return "other"
 
 
-func claim_session() -> void:
-	await Supa.upsert("game_sessions", {"uid": me(), "session_id": session_id, "claimed_at": int(Supa.now_ms())})
-	_holding_lock = true
-	_hb.start()
+func claim_session() -> bool:
+	var res := await Supa.upsert("game_sessions", {"uid": me(), "session_id": session_id, "claimed_at": int(Supa.now_ms())})
+	_holding_lock = res.ok
+	if res.ok:
+		_hb.start()
+	return res.ok
 
 
 func release_session() -> void:
@@ -183,7 +188,8 @@ func _on_lock_change(type: String, rec: Dictionary) -> void:
 # ---------------------------------------------------------------- matchmaking
 
 func find_match(tc: String) -> bool:
-	await claim_session()
+	if not await claim_session():
+		return false
 	searching = true
 	_search_gen += 1
 	var gen := _search_gen
@@ -320,7 +326,9 @@ func _set_game(row: Dictionary) -> void:
 
 
 func _fetch_match_record(id: String) -> void:
-	for i in 12:
+	# Every second for 12 s, then every 5 s for 2 more minutes if the record
+	# hasn't arrived at all (else the card kept "rating pending" for good).
+	for i in 36:
 		var rec := await Supa.select_one("matches", "id=eq.%s&select=*" % id)
 		if not rec.is_empty() and (rec.get("elo_finalized", false) or i >= 11):
 			if id == str(pairing.get("match_id", "")):
@@ -328,7 +336,9 @@ func _fetch_match_record(id: String) -> void:
 				match_record.emit(rec)
 				load_profile()
 			return
-		await get_tree().create_timer(1.0).timeout
+		if id != str(pairing.get("match_id", "")):
+			return
+		await get_tree().create_timer(1.0 if i < 11 else 5.0).timeout
 
 
 ## Ranked counters for achievements, here so they count even if the player
@@ -374,19 +384,24 @@ func mark_board_loaded(state_current: int) -> void:
 
 ## Returns true when the server accepted the move.
 func send_move(action: Dictionary) -> bool:
-	var id := str(pairing.get("match_id", ""))
+	return await _submit({"gameId": str(pairing.get("match_id", "")), "action": action, "clientSentAt": int(server_now_ms())})
+
+
+## Resign / timeout / abort: same retries as a move (a lost resign left the game open).
+func send_special(kind: String) -> bool:
+	return await _submit({"gameId": str(pairing.get("match_id", "")), "action": {"kind": kind}})
+
+
+## submit-move with up to 3 tries; a 4xx (e.g. the game already ended) is final.
+func _submit(body: Dictionary) -> bool:
 	for attempt in 3:
-		var res := await Supa.invoke("submit-move", {"gameId": id, "action": action, "clientSentAt": int(server_now_ms())})
+		var res := await Supa.invoke("submit-move", body)
 		if res.ok:
 			return true
 		if res.code >= 400 and res.code < 500:
 			return false
 		await get_tree().create_timer(0.35 * (attempt + 1)).timeout
 	return false
-
-
-func send_special(kind: String) -> void:
-	await Supa.invoke("submit-move", {"gameId": pairing.get("match_id", ""), "action": {"kind": kind}})
 
 
 func request_rematch(value: bool) -> void:

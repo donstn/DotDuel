@@ -312,6 +312,11 @@ export const pl: Messages = {
     done: 'Gotowe',
     months: ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'],
     entries: {
+      'Beta 0.6.2.0': {
+        changes: [
+          "Nowe dźwięki: prawdziwie nagrane stuknięcia kropek, dzwonki linii oraz dźwięki wygranej i przegranej, a także nowe dźwięki błędnego dotknięcia, odblokowania i kończącego się czasu. Święta dostają prawdziwe trzaskające ognisko i pozytywkę.",
+        ],
+      },
       'Beta 0.6.1.0': {
         changes: [
           "Nowe języki: węgierski (Magyar) i chorwacki (Hrvatski).",

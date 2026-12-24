@@ -300,6 +300,11 @@ export const pt: Messages = {
     done: 'Concluído',
     months: ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'],
     entries: {
+      'Beta 0.6.2.0': {
+        changes: [
+          "Sons novos: toques nos pontos, sinos das linhas e sons de vitória e derrota gravados de verdade, além de sons novos para toques errados, desbloqueios e relógio acabando. O Natal ganha uma fogueira de verdade crepitando e uma caixinha de música.",
+        ],
+      },
       'Beta 0.6.1.0': {
         changes: [
           "Novos idiomas: húngaro (Magyar) e croata (Hrvatski).",

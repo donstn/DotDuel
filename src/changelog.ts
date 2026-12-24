@@ -32,6 +32,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: 'Beta 0.6.2.0',
+    date: '2026-12-24',
+    changes: [
+      {
+        kind: 'changed',
+        text: 'New sounds: real recorded dot taps, line chimes and win/loss sounds, plus new sounds for wrong taps, unlocks and a low clock. Christmas gets a real crackling fire and a music box.',
+      },
+    ],
+  },
+  {
     version: 'Beta 0.6.1.0',
     date: '2026-12-12',
     changes: [

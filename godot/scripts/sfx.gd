@@ -6,6 +6,10 @@ extends Node
 ## melody) and a crackling campfire loop. Desert Sunset has its own set too:
 ## wooden marimba taps, kalimba arpeggios, a sand shaker, hand-drum stings,
 ## and the CC0 wind loop with a distant hawk cry now and then.
+## Recorded cues (tools/make_sounds.py) are laid over the synth sets: real/ is
+## committed (Kenney CC0 + FluidR3 celesta), licensed/ is cut from the Sonniss
+## bundle and kept out of git; without it the synth cues play.
+## A cue can have takes ("place1-1.ogg" ... "place1-5.ogg"): one is picked at random.
 
 const RATE := 22050
 const XRATE := 44100
@@ -28,6 +32,8 @@ var _desert := {}
 var _ambience: AudioStreamPlayer
 var _hawk: AudioStreamPlayer
 var _hawk_timer: Timer
+## Open game screens (GameView); the Christmas music box only plays in menus.
+var in_game := 0
 ## Autotest forces silence; otherwise the two Settings switches decide.
 var muted := false
 
@@ -64,16 +70,29 @@ func _ready() -> void:
 	_hawk_timer.timeout.connect(_on_hawk)
 	add_child(_hawk_timer)
 	_cache = _load_set("forest")
+	_cache.merge(_load_set("forest", "real"), true)
+	_cache.merge(_load_set("forest", "licensed"), true)
 
 
 ## The cues are pre-rendered by tools/render_sfx.tscn from synth_forest() /
 ## synth_xmas() below: synthesizing them here took ~10 s on the web at start-up.
-func _load_set(dir: String) -> Dictionary:
+func _load_set(dir: String, kind := "synth") -> Dictionary:
 	var out := {}
-	var base := "res://assets/audio/synth/%s/" % dir
+	var base := "res://assets/audio/%s/%s/" % [kind, dir]
+	if not DirAccess.dir_exists_absolute(base):
+		return out
+	var takes := {}
 	for f in ResourceLoader.list_directory(base):
-		if f.ends_with(".ogg"):
-			out[f.get_basename()] = load(base + f)
+		if not f.ends_with(".ogg"):
+			continue
+		var cue := f.get_basename()
+		var dash := cue.rfind("-")
+		if dash > 0 and cue.substr(dash + 1).is_valid_int():
+			takes.get_or_add(cue.substr(0, dash), []).append(load(base + f))
+		else:
+			out[cue] = load(base + f)
+	for cue in takes:
+		out[cue] = takes[cue]
 	return out
 
 
@@ -104,6 +123,10 @@ func play(cue: String, pitch := 1.0, vol_db := 0.0) -> void:
 		_play_stream(_cache[cue], pitch, vol_db)
 
 
+func has_cue(cue: String) -> bool:
+	return _theme_set().has(cue) or _cache.has(cue)
+
+
 func play_file(path: String, vol_db := 0.0) -> void:
 	if not sfx_on():
 		return
@@ -116,6 +139,8 @@ func result(kind: String) -> void:
 		play("x_" + kind, 1.0, -1.0)
 	elif _is_desert():
 		play("d_" + kind, 1.0, -1.0)
+	elif _cache.has(kind):
+		play(kind)
 	elif kind == "loss":
 		play_file("res://assets/audio/loss-rain.mp3")
 		play("line3", 0.7, -4.0)
@@ -139,6 +164,8 @@ func ambience(on: bool) -> void:
 		_build_xmas()
 		_ambience.stream = _xmas["fireside"]
 		_ambience.volume_db = -8.0
+		if _xmas.has("musicbox"):
+			_hawk_timer.start(randf_range(6.0, 15.0))
 	else:
 		var s: AudioStreamMP3 = load("res://assets/audio/ambience-birds.mp3")
 		s.loop = true
@@ -147,7 +174,9 @@ func ambience(on: bool) -> void:
 	_ambience.play()
 
 
-func _play_stream(stream: AudioStream, pitch: float, vol_db: float) -> void:
+func _play_stream(stream: Variant, pitch: float, vol_db: float) -> void:
+	if stream is Array:
+		stream = (stream as Array).pick_random()
 	var p := _players[_next]
 	_next = (_next + 1) % _players.size()
 	p.stream = stream
@@ -227,9 +256,20 @@ func _theme_set() -> Dictionary:
 	return {}
 
 
-## A distant hawk over the canyon every 25-60 s (follows the music switch).
+## A distant hawk over the canyon every 25-60 s; at Christmas a music box in
+## the menus every 40-90 s (both follow the music switch).
 func _on_hawk() -> void:
-	if not _is_desert() or not music_on() or not _ambience.playing:
+	if not music_on() or not _ambience.playing:
+		return
+	if Look.xmas():
+		if in_game == 0 and _xmas.has("musicbox"):
+			_hawk.stream = (_xmas["musicbox"] as Array).pick_random()
+			_hawk.pitch_scale = 1.0
+			_hawk.volume_db = -6.0
+			_hawk.play()
+		_hawk_timer.start(randf_range(40.0, 90.0))
+		return
+	if not _is_desert():
 		return
 	var cues := _theme_set()
 	if cues.has("hawk"):
@@ -366,6 +406,7 @@ func _build_xmas() -> void:
 	if not _xmas.is_empty():
 		return
 	_xmas = _load_set("xmas")
+	_xmas.merge(_load_set("xmas", "licensed"), true)
 	if _xmas.has("fireside"):
 		_xmas["fireside"].loop = true
 

@@ -89,6 +89,8 @@ var _status := "active"
 var _latest := {}
 var _loaded_marked := false
 var _last_claim := 0.0
+## The "time is running out" clock sounds once per game when your clock dips low.
+var _low_warned := false
 var _resign_armed := -10.0
 var _result: Dictionary = {}
 var _toast_label: Control
@@ -756,7 +758,12 @@ func _sync_fire() -> void:
 	_front_fire.global_transform = bg_fire.global_transform
 
 
+func _enter_tree() -> void:
+	Sfx.in_game += 1
+
+
 func _exit_tree() -> void:
+	Sfx.in_game -= 1
 	if is_instance_valid(Look.fire):
 		Look.fire.visible = true
 
@@ -1328,7 +1335,10 @@ func _nope(d: int) -> void:
 	var tw := create_tween()
 	for x in [0.25, -0.25, 0.15, 0.0]:
 		tw.tween_property(sp, "rotation", x, 0.05)
-	Sfx.play("tick", 0.6, -4.0)
+	if Sfx.has_cue("deny"):
+		Sfx.play("deny", 1.0, -3.0)
+	else:
+		Sfx.play("tick", 0.6, -4.0)
 
 
 # ---------------------------------------------------------------- juice
@@ -1518,6 +1528,7 @@ func _process(delta: float) -> void:
 			daily_left = maxf(0.0, daily_left - (now - _clock_prev) / 1000.0)
 		_clock_prev = now
 		var secs := int(ceil(daily_left))
+		_clock_warning(daily_left * 1000.0, 30000.0)
 		cards[1].clock.text = "⏱ %d:%02d" % [secs / 60, secs % 60]
 		if daily_left <= 0.0:
 			_daily_timeout()
@@ -1602,7 +1613,16 @@ func _game_over() -> void:
 	var extra := _suggestion(unlock, beat_impossible)
 	var celebrate := s.winner != 3 and (mode == "hotseat" or s.winner == 1)
 	var res: Dictionary = await _result_panel(title, col, celebrate, s.winner == 3 or human_won, lines, Lang.a("gameOver.playAgain"), extra)
+	if int(unlock.get("level", 0)) > 0 or not str(unlock.get("shape", "")) in ["", "rhombus"]:
+		# Bound to Sfx: this screen may be gone when the timer fires.
+		get_tree().create_timer(1.1).timeout.connect(Sfx.play.bind("unlock", 1.0, -2.0))
 	res.primary.pressed.connect(func(): rematch_requested.emit())
+
+
+func _clock_warning(ms: float, below: float) -> void:
+	if not _low_warned and ms > 0.0 and ms < below:
+		_low_warned = true
+		Sfx.play("clock_low", 1.0, -2.0)
 
 
 ## Time's up: the attempt ends on the current scores.
@@ -2179,6 +2199,8 @@ func _tick_clocks() -> void:
 			ms -= now - float(_clock.turnStartedAt)
 		var l: Label = cards[p].clock
 		l.text = _fmt_ms(ms)
+		if p == my_slot and p == cur and started and _status == "active":
+			_clock_warning(ms, 20000.0)
 		l.add_theme_color_override("font_color", Color("ff8a7a") if ms < 20000 and _status == "active" else UI.TEXT)
 		# Either side may claim a flag-fall; the server checks it is real.
 		if p == cur and started and _status == "active" and ms < -500 and _time - _last_claim > 1.5:

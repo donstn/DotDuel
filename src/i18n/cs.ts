@@ -311,6 +311,11 @@ export const cs: Messages = {
     done: 'Hotovo',
     months: ['led', 'úno', 'bře', 'dub', 'kvě', 'čvn', 'čvc', 'srp', 'zář', 'říj', 'lis', 'pro'],
     entries: {
+      'Beta 0.6.2.0': {
+        changes: [
+          "Nové zvuky: skutečně nahrané ťuknutí na tečky, zvonění čar a zvuky výhry a prohry, k tomu nové zvuky pro špatné ťuknutí, odemčení a docházející čas. Vánoce dostaly skutečný praskající táborák a hrací skříňku.",
+        ],
+      },
       'Beta 0.6.1.0': {
         changes: [
           "Nové jazyky: maďarština (Magyar) a chorvatština (Hrvatski).",

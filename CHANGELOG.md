@@ -3,6 +3,17 @@
 All notable changes to DotDuel will be documented in this file. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.6.2.0] - 2026-12-24
+
+### Changed
+
+- **Real recorded sounds** in the Godot game (web + Android): Kenney glass dot
+  taps (5 takes), FluidR3 celesta line chimes, Sonniss UI/result cues; new
+  wrong-tap, clock-low (once per game) and unlock cues; Christmas gets a real
+  campfire loop, magic bells win and a menu-only music box. Sonniss-cut files
+  are rebuilt by `godot/tools/make_sounds.py` and git-ignored (public repo);
+  sources in `godot/assets/audio/SOURCES.md`. Public changelog line: "New sounds: real recorded dot taps, line chimes and win/loss sounds, plus new sounds for wrong taps, unlocks and a low clock. Christmas gets a real crackling fire and a music box."
+
 ## [0.6.1.0] - 2026-12-12
 
 ### Added

@@ -314,6 +314,11 @@ export const lt: Messages = {
     done: 'Atlikta',
     months: ['saus.', 'vas.', 'kov.', 'bal.', 'geg.', 'birž.', 'liep.', 'rugp.', 'rugs.', 'spal.', 'lapkr.', 'gruod.'],
     entries: {
+      'Beta 0.6.2.0': {
+        changes: [
+          "Nauji garsai: tikri įrašyti taškų bakstelėjimai, linijų skambesiai ir pergalės bei pralaimėjimo garsai, taip pat nauji garsai klaidingam bakstelėjimui, atrakinimui ir baigiančiam laikui. Kalėdoms – tikras traškantis laužas ir muzikinė dėžutė.",
+        ],
+      },
       'Beta 0.6.1.0': {
         changes: [
           "Naujos kalbos: vengrų (Magyar) ir kroatų (Hrvatski).",

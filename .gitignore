@@ -184,3 +184,7 @@ scripts/bin/
 # Playwright CLI / MCP session logs and snapshots (local tooling output)
 .playwright-cli/
 .playwright-mcp/
+
+# Sound cues cut from the Sonniss GDC bundle: allowed inside the game, not as
+# files in a public repo. Rebuild with: python godot/tools/make_sounds.py
+godot/assets/audio/licensed/
